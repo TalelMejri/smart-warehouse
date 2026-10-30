@@ -1,6 +1,6 @@
 # SMART WAREHOUSE
 ### From Paper-Based Operations to Intelligent Traceability
-**IAS Challenge — TSYP 14 Technical Challenge**
+**Industrial Technical Challenge**
 
 An interactive, fully working warehouse management and traceability prototype. A jury member can explore a digital map of the warehouse, scan QR labels, receive / move / pick / dispatch stock, trigger industrial incidents in a simulation lab, watch rule-based alerts fire, compare the AS-IS paper process with the TO-BE digital process, and see impact indicators change.
 

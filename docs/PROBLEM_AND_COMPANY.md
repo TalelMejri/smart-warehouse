@@ -1,6 +1,6 @@
 # Industrial Context — Company and Problem
 
-IAS Challenge · TSYP 14 · Smart Warehouse
+Industrial technical challenge · Smart Warehouse
 
 > Source: our industrial visit (photos and notes). Everything below is an **observation or reported issue**, not a measured statistic. Items marked *(to confirm)* were not verified on site.
 

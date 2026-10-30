@@ -96,7 +96,7 @@ function doReset() {
         </svg>
         <div class="min-w-0">
           <div class="text-[15px] leading-5 font-semibold">Smart Warehouse</div>
-          <div class="text-[12px] text-white/65">IAS Challenge, TSYP 14</div>
+          <div class="text-[12px] text-white/65">Industrial Technical Challenge</div>
         </div>
         <button class="ms-auto rounded-sm p-1 text-white/80 hover:bg-white/10 lg:hidden" :aria-label="t('common.close')" @click="ui.navOpen = false">
           <X class="size-5" />

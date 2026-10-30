@@ -368,7 +368,7 @@ export default {
     col: { problem: 'Observed problem', mechanism: 'Technical mechanism', rule: 'Business rule enforced', validate: 'How to validate', kpi: 'KPI' },
   },
   landing: {
-    challenge: 'IAS Challenge, TSYP 14 Technical Challenge', subtitle: 'From paper-based operations to intelligent traceability.',
+    challenge: 'Industrial Technical Challenge', subtitle: 'From paper-based operations to intelligent traceability.',
     tagline: 'Intelligent Inventory. Complete Traceability. Reliable Operations.', startDemo: 'START INTERACTIVE DEMONSTRATION', explore: 'Explore the dashboard', openApp: 'Open the app',
     nav: { problem: 'Problem', features: 'Solution', process: 'AS-IS / TO-BE', team: 'Team & challenge' },
     stat: { lots: 'Lots tracked', pending: 'Awaiting QC', alerts: 'Open alerts' },
@@ -406,10 +406,10 @@ export default {
       c1: 'Full-stack software architecture', c2: 'Industrial automation and warehouse management', c3: 'IoT and digital transformation',
       c4: 'UI/UX design for industrial applications', c5: 'Data visualization and simulation',
     },
-    challengeInfo: 'IAS Challenge — TSYP 14', focus: 'Focus areas: resilient, efficient and sustainable, intelligent and adaptive industrial systems.',
+    challengeInfo: 'Industrial Technical Challenge', focus: 'Focus areas: resilient, efficient and sustainable, intelligent and adaptive industrial systems.',
     method: { m1: 'Industrial problem', m2: 'Process mapping', m3: 'State of the art', m4: 'Solution exploration', m5: 'Comparative analysis', m6: 'Solution development', m7: 'Validation', m8: 'Impact assessment' },
     qrTitle: 'Open on your phone', qrText: 'Scan to open this demonstration on a phone or tablet.',
-    footer: 'Smart Warehouse prototype for the IAS Challenge, TSYP 14. Simulated integration only — not connected to QAD ERP or GPAO.',
+    footer: 'Smart Warehouse prototype for an industrial technical challenge. Simulated integration only — not connected to QAD ERP or GPAO.',
   },
   notFound: { title: 'This page does not exist.', text: 'Use the navigation or go back to the overview.' },
 }

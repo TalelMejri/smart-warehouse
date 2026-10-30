@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Smart Warehouse — from paper-based operations to intelligent traceability. IAS Challenge, TSYP 14.",
+  "description": "Smart Warehouse — from paper-based operations to intelligent traceability. Industrial technical challenge.",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",

@@ -368,7 +368,7 @@ export default {
     col: { problem: 'Problème observé', mechanism: 'Mécanisme technique', rule: 'Règle métier appliquée', validate: 'Comment valider', kpi: 'KPI' },
   },
   landing: {
-    challenge: 'IAS Challenge, TSYP 14 Technical Challenge', subtitle: 'Des opérations papier à la traçabilité intelligente.',
+    challenge: 'Défi technique industriel', subtitle: 'Des opérations papier à la traçabilité intelligente.',
     tagline: 'Inventaire intelligent. Traçabilité complète. Opérations fiables.', startDemo: 'LANCER LA DÉMONSTRATION INTERACTIVE', explore: 'Explorer le tableau de bord', openApp: "Ouvrir l'application",
     nav: { problem: 'Problème', features: 'Solution', process: 'AS-IS / TO-BE', team: 'Équipe et défi' },
     stat: { lots: 'Lots suivis', pending: 'En attente CQ', alerts: 'Alertes ouvertes' },
@@ -406,10 +406,10 @@ export default {
       c1: 'Architecture logicielle full-stack', c2: "Automatisation industrielle et gestion d'entrepôt", c3: 'IoT et transformation numérique',
       c4: 'Design UI/UX pour applications industrielles', c5: 'Visualisation de données et simulation',
     },
-    challengeInfo: 'IAS Challenge — TSYP 14', focus: 'Axes : systèmes industriels résilients, efficaces et durables, intelligents et adaptatifs.',
+    challengeInfo: 'Défi technique industriel', focus: 'Axes : systèmes industriels résilients, efficaces et durables, intelligents et adaptatifs.',
     method: { m1: 'Problème industriel', m2: 'Cartographie des processus', m3: "État de l'art", m4: 'Exploration de solutions', m5: 'Analyse comparative', m6: 'Développement de la solution', m7: 'Validation', m8: "Évaluation d'impact" },
     qrTitle: 'Ouvrir sur votre téléphone', qrText: 'Scannez pour ouvrir cette démonstration sur un téléphone ou une tablette.',
-    footer: "Prototype Smart Warehouse pour l'IAS Challenge, TSYP 14. Intégration simulée uniquement — non connecté à l'ERP QAD ni à la GPAO.",
+    footer: "Prototype Smart Warehouse pour un défi technique industriel. Intégration simulée uniquement — non connecté à l'ERP QAD ni à la GPAO.",
   },
   notFound: { title: "Cette page n'existe pas.", text: 'Utilisez la navigation ou revenez à la vue industrielle.' },
 }
