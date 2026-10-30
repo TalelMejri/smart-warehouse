@@ -2,5 +2,6 @@
     "i18n-ally.localesPaths": [
         "src/i18n",
         "src/i18n/locales"
-    ]
+    ],
+    "vue-i18n.i18nPaths": "src\\i18n,src\\i18n\\locales"
 }

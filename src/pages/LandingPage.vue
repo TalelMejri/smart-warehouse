@@ -25,6 +25,11 @@ const L = computed(() => locale.value as AppLocale)
 const pending = computed(() => wh.onHand.filter((l) => l.qcStatus === 'PENDING_QC').length)
 const openAlerts = computed(() => wh.openAlerts.length)
 
+function goTo(id: string) {
+  if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' })
+  else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+}
+
 function startDemo() {
   demo.start()
   router.push({ path: '/', hash: '#problem' })
@@ -57,21 +62,21 @@ const METHOD = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']
     <!-- top bar -->
     <header class="sticky top-0 z-30 border-b border-white/10 bg-forest/95 text-white backdrop-blur">
       <div class="mx-auto flex h-14 max-w-[1240px] items-center gap-4 px-4 sm:px-6">
-        <a href="#top" class="flex items-center gap-2.5">
+        <a href="#/" @click.prevent="goTo('top')" class="flex items-center gap-2.5">
           <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#159568" /><path d="M6 14 16 7l10 7v11H6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" /><rect x="11" y="17" width="4" height="4" fill="#0C513B" /><rect x="17" y="17" width="4" height="4" fill="#fff" /><rect x="11" y="22" width="4" height="3" fill="#fff" /><rect x="17" y="22" width="4" height="3" fill="#0C513B" /></svg>
           <span class="font-semibold">Smart Warehouse</span>
         </a>
         <nav class="ms-6 hidden items-center gap-5 text-[14px] text-white/80 md:flex">
-          <a href="#problem" class="hover:text-white">{{ t('landing.nav.problem') }}</a>
-          <a href="#features" class="hover:text-white">{{ t('landing.nav.features') }}</a>
-          <a href="#process" class="hover:text-white">{{ t('landing.nav.process') }}</a>
-          <a href="#team" class="hover:text-white">{{ t('landing.nav.team') }}</a>
+          <a href="#/" @click.prevent="goTo('problem')" class="hover:text-white">{{ t('landing.nav.problem') }}</a>
+          <a href="#/" @click.prevent="goTo('features')" class="hover:text-white">{{ t('landing.nav.features') }}</a>
+          <a href="#/" @click.prevent="goTo('process')" class="hover:text-white">{{ t('landing.nav.process') }}</a>
+          <a href="#/" @click.prevent="goTo('team')" class="hover:text-white">{{ t('landing.nav.team') }}</a>
         </nav>
         <div class="ms-auto flex items-center gap-2">
           <select v-model="locale" class="rounded-sm border border-white/25 bg-transparent px-2 py-1.5 text-[13px] text-white [&>option]:text-ink" :aria-label="t('shell.language')">
             <option v-for="l in LOCALES" :key="l.code" :value="l.code">{{ l.label }}</option>
           </select>
-          <RouterLink to="/overview" class="btn btn-sm border-white/30 bg-white text-forest hover:bg-green-50">{{ t('landing.openApp') }}</RouterLink>
+          <RouterLink to="/intro" class="btn btn-sm border-white/30 bg-white text-forest hover:bg-green-50">{{ t('landing.openApp') }}</RouterLink>
         </div>
       </div>
     </header>
@@ -86,7 +91,7 @@ const METHOD = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']
           <p class="mt-2 text-[15px] text-green-100/90">{{ t('landing.tagline') }}</p>
           <div class="mt-8 flex flex-wrap gap-3">
             <button class="btn btn-lg border-white bg-white font-semibold text-forest hover:bg-green-50" @click="startDemo"><Play class="size-5" /> {{ t('landing.startDemo') }}</button>
-            <RouterLink to="/overview" class="btn btn-lg border-white/40 bg-transparent text-white hover:bg-white/10"><LayoutDashboard class="size-5" /> {{ t('landing.explore') }}</RouterLink>
+            <RouterLink to="/intro" class="btn btn-lg border-white/40 bg-transparent text-white hover:bg-white/10"><LayoutDashboard class="size-5" /> {{ t('landing.explore') }}</RouterLink>
           </div>
           <dl class="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-white/15 pt-5">
             <div><dt class="text-[12px] text-white/65">{{ t('landing.stat.lots') }}</dt><dd class="num text-[26px] font-semibold">{{ wh.onHand.length }}</dd></div>

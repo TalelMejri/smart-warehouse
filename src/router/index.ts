@@ -6,6 +6,8 @@ import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-rou
  */
 const routes: RouteRecordRaw[] = [
   { path: '/', name: 'landing', component: () => import('@/pages/LandingPage.vue'), meta: { layout: 'landing' } },
+  { path: '/intro', name: 'intro', component: () => import('@/pages/IntroPage.vue'), meta: { layout: 'landing' } },
+  { path: '/visit', name: 'visit', component: () => import('@/pages/SiteVisitPage.vue'), meta: { layout: 'landing' } },
   { path: '/overview', name: 'overview', component: () => import('@/pages/OverviewPage.vue'), meta: { title: 'nav.overview' } },
   { path: '/map', name: 'map', component: () => import('@/pages/MapPage.vue'), meta: { title: 'nav.map' } },
   { path: '/products', name: 'products', component: () => import('@/pages/ProductsPage.vue'), meta: { title: 'nav.products' } },
