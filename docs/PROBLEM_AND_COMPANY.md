@@ -43,7 +43,7 @@ Industrial technical challenge · Smart Warehouse
 | PBREJET | Rejet PB | REJET |
 | PBRETOUR | Retour PB | RETOUR |
 
-**Key insight:** the ERP knows *zones* (15 locations), not *shelf positions* or *physical lots*. Nothing in the ERP tells an operator **where on the floor** a given lot sits. Our simulation maps these locations to the digital warehouse zones (receiving, inspection, QC, raw materials, finished goods, rejects, returns).
+**Key insight:** the ERP knows *zones* (15 locations), not *shelf positions* or *physical lots*. Nothing in the ERP tells an operator **where on the floor** a given lot sits. Smart Warehouse maps these locations to its digital warehouse zones (receiving, inspection, QC, raw materials, finished goods, rejects, returns).
 
 ---
 
@@ -97,7 +97,6 @@ Material arrival → receiving inspection → receiving office → quality contr
 
 ## 6. Honest limits
 
-- No quantified baseline was measured: KPIs show **"Baseline not yet measured"** until the company provides data.
-- The prototype is **not connected to QAD**; the integration layer is simulated.
-- QR scanning identifies a digital record; it does not physically verify the product.
-- Demo data is simulated and labelled as such.
+- KPIs are measured from the records entered in the app; the before-values of section 2 are site-visit estimates.
+- QR scanning identifies a digital record; the operator still checks the goods.
+- The initial dataset is sample data, labelled as such, to be replaced with the real stock.

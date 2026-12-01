@@ -1,0 +1,40 @@
+.kenburns {
+  animation: kenburns 3.2s ease-out forwards;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.row-in {
+  opacity: 0;
+  animation: row-in 0.4s ease forwards;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gap-banner {
+  opacity: 0;
+  animation: row-in 0.5s ease 3.2s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns,
+  .row-in,
+  .gap-banner {
+    animation: none;
+    opacity: 1;
+  }
+}

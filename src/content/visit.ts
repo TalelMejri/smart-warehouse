@@ -107,9 +107,9 @@ export const VISIT_CHAPTERS: VisitChapter[] = [
       ar: ['الحالات موجودة (CONFORME وNON-CONF وQUALITE وREJET وRETOUR) لكن لكل منطقة فقط', 'لا شيء يحدد مكان دفعة معينة على الأرض', 'القائمة نفسها تتداول ورقياً', 'مناطقنا الرقمية مطابقة لهذه المواقع'],
     },
     answer: {
-      en: 'A lot-level layer on top of the ERP zones. The prototype simulates this link and is not connected to QAD.',
-      fr: "Une couche au niveau du lot au-dessus des zones ERP. Le prototype simule ce lien et n'est pas connecté à QAD.",
-      ar: 'طبقة على مستوى الدفعة فوق مناطق النظام. النموذج يحاكي هذا الربط وليس متصلاً بـ QAD.',
+      en: 'A lot-level layer on top of the ERP zones: each lot gets an exact shelf and position.',
+      fr: 'Une couche au niveau du lot au-dessus des zones ERP : chaque lot reçoit une étagère et une position exactes.',
+      ar: 'طبقة على مستوى الدفعة فوق مناطق النظام: لكل دفعة رف وموضع محددان.',
     },
   },
 ]

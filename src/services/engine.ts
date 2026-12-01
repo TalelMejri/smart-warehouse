@@ -1,5 +1,5 @@
 /**
- * State engine helpers shared by the Pinia store and the demo-data generator:
+ * State engine helpers shared by the warehouse store and the demo-data generator:
  * ID counters, event recording and the rule pass (expiry auto-flag + alert reconciliation).
  */
 import type { Alert, Lot, WarehouseEvent, WarehouseState } from '@/models/types'
@@ -17,6 +17,10 @@ export function nextEventId(s: WarehouseState) {
 export function nextAlertId(s: WarehouseState) {
   s.counters.alert += 1
   return `AL-${pad(s.counters.alert, 4)}`
+}
+export function nextNotificationId(s: WarehouseState) {
+  s.counters.notification += 1
+  return `NT-${pad(s.counters.notification, 4)}`
 }
 export function nextCountId(s: WarehouseState) {
   s.counters.count += 1
@@ -49,7 +53,6 @@ export function pushEvent(s: WarehouseState, e: EventInput): WarehouseEvent {
     reason: e.reason ?? null,
     reference: e.reference ?? null,
     status: e.status ?? 'COMPLETED',
-    exportedAt: e.exportedAt ?? null,
     tag: e.tag,
   }
   s.events.push(ev)

@@ -20,7 +20,7 @@ Every feature answers an observation from the industrial visit. Observations are
 - **Observed problem:** Reported incident: a product awaiting QC was sent to a customer; white tape only.
 - **Technical mechanism:** QC status on every lot, checked by every pick and dispatch operation.
 - **Business rule enforced:** PENDING_QC, REJECTED and EXPIRED lots cannot leave; only QC inspectors decide; decision stores operator + timestamp.
-- **How the jury can validate it:** Scenario A: dispatch is BLOCKED, then approved after QC. (in-app: `/lab?s=A`)
+- **How the jury can validate it:** Stock exit: dispatching a lot awaiting QC is BLOCKED; once approved it goes through. (in-app: `/inventory?tab=exit`, `/quality`)
 - **KPI:** QC compliance (exits with a prior recorded approval).
 
 ### Warehouse digital map
@@ -34,22 +34,22 @@ Every feature answers an observation from the industrial visit. Observations are
 - **Observed problem:** New products sometimes placed behind older ones.
 - **Technical mechanism:** Eligible lots sorted by receiving date; quantity allocated oldest-first.
 - **Business rule enforced:** Over-picking prevented; picking a newer lot requires a justification, logs FIFO_OVERRIDE and raises an alert.
-- **How the jury can validate it:** Scenario B: picking the newest lot triggers the FIFO warning. (in-app: `/lab?s=B`)
+- **How the jury can validate it:** Production picking: picking a newer lot triggers the FIFO warning. (in-app: `/inventory?tab=pick`)
 - **KPI:** FIFO overrides; expiry detection.
 
 ### Rule-based alert engine
 - **Observed problem:** Expired products reportedly found at inventory without ERP flag.
 - **Technical mechanism:** Deterministic rules re-evaluated after every change and daily; auto-flag EXPIRED.
 - **Business rule enforced:** Expired: date < today; critical ≤ 7 days; warning ≤ 30 days (configurable); low stock; missing location; pending QC; rejected; FIFO; discrepancy.
-- **How the jury can validate it:** Scenario C, or change a threshold and watch alerts update. (in-app: `/alerts`)
+- **How the jury can validate it:** Alerts page: expired lots are flagged; change a threshold and watch the alerts update. (in-app: `/alerts`)
 - **KPI:** Expiry detection rate.
 
-### Cycle count & adjustment
-- **Observed problem:** Unreliable stock information; physical inventory only about every six months.
-- **Technical mechanism:** Physical vs digital comparison per lot at any time; discrepancy alert.
-- **Business rule enforced:** Only a supervisor can adjust; reason mandatory; previous and new values recorded.
-- **How the jury can validate it:** Scenario D: a storekeeper is refused, a supervisor adjusts with an audit record. (in-app: `/lab?s=D`)
-- **KPI:** Inventory accuracy; stock discrepancy count.
+### Risk-based cycle counting & adjustment
+- **Observed problem:** Unreliable stock information; full physical inventory only every six months, so errors, misplaced lots and near-expiry stock are found late.
+- **Technical mechanism:** A transparent weighted formula (no AI) scores every occupied location daily: `0.25·movements (30 days, ÷10) + 0.25·record errors in the last 3 counts (÷3) + 0.20·expiry (1 ≤30 d, 0.6 ≤60 d, 0.3 ≤90 d) + 0.15·stock value (÷ highest) + 0.15·days since last check (÷180)`. The daily plan lists mandatory locations first (recount of a difference, not verified for 180 days, expiring within 30 days), then the highest scores and one random check, in walking order. Counts are blind (system quantity hidden).
+- **Business rule enforced:** Every location is verified at least once every 180 days (replaces the six-monthly inventory). A difference must be recounted by another operator: a match clears it as a counting error; a confirmed difference can only be adjusted by a supervisor, with a mandatory root cause; previous and new values are recorded. Enforced in the store and in `firestore.rules`.
+- **How the jury can validate it:** Count & adjust tab: count a planned location with a wrong quantity as a storekeeper, try to recount with the same account (refused), recount as supervisor, adjust with a root cause. (in-app: `/inventory?tab=count`)
+- **KPI:** Record accuracy (target ≥ 95 %), 180-day coverage, hit rate risk-based vs random, root-cause Pareto (`/impact`).
 
 ### Digital audit trail
 - **Observed problem:** Traceability spread across paper slips.
@@ -64,10 +64,3 @@ Every feature answers an observation from the industrial visit. Observations are
 - **Business rule enforced:** Gate and FIFO re-checked at picking; only staged sub-lots can be supplied.
 - **How the jury can validate it:** Pick 100 kg of MP-2026-001 and follow LOT-002 → sub-lot → production. (in-app: `/inventory?tab=pick`)
 - **KPI:** Paper-based movements; traceability completeness.
-
-### Simulated ERP bridge
-- **Observed problem:** Delayed re-keying into QAD ERP.
-- **Technical mechanism:** Outbound queue of validated movements exported as CSV / JSON batches.
-- **Business rule enforced:** Clearly labelled as not connected; QAD and GPAO stay systems of record.
-- **How the jury can validate it:** Export a batch and check that exported events are marked. (in-app: `/integration`)
-- **KPI:** Movements awaiting synchronisation.

@@ -2,8 +2,8 @@
  * Business rules — pure functions, no UI and no state mutation.
  * They are shared by the store, the pages and the unit tests.
  */
-import type { BlockReason, Lot, PlacementIssue, Product, Settings } from '@/models/types'
-import { SHELF_MAP, zoneByCode } from '@/data/layout'
+import type { AbcClass, BlockReason, Lot, PlacementIssue, Product, Settings, ZoneCode } from '@/models/types'
+import { ABC_FALLBACK, SHELF_MAP, zoneByCode } from '@/data/layout'
 import { daysBetween } from '@/utils/date'
 
 /* ------------------------------------------------------------------ expiry */
@@ -38,7 +38,7 @@ export type ExitMode = 'PICK' | 'DISPATCH'
  * QC & availability gate. Returns every reason that blocks the lot from leaving storage.
  * Rules: pending QC, rejected and expired lots cannot be picked or dispatched;
  * only approved, valid lots with quantity and a known location are eligible.
- * Customer dispatch is for finished products; production picking is for materials and semi-finished.
+ * Customer dispatch is for finished products; production picking is for raw materials and packaging.
  */
 export function blockReasons(lot: Lot, product: Product | undefined, today: string, mode: ExitMode): BlockReason[] {
   const r: BlockReason[] = []
@@ -152,6 +152,34 @@ export function placementIssues(
 
 export function lotAt(allLots: Lot[], shelf: string, position: number): Lot | undefined {
   return allLots.find((l) => l.shelfId === shelf && l.position === position && isOnHand(l))
+}
+
+/**
+ * Zones to try, in order, when storing a lot after QC (hard rules first, then ABC slotting):
+ * pending → quarantine; rejected/expired → returns; finished goods → zone of their ABC class
+ * (with overflow order); raw materials & packaging → raw materials storage.
+ */
+export function storageZones(lot: Pick<Lot, 'qcStatus' | 'expiryDate'>, product: Product | undefined, abc: AbcClass, today: string): ZoneCode[] {
+  if (lot.qcStatus === 'PENDING_QC') return ['QCQ']
+  if (lot.qcStatus === 'REJECTED' || isExpired(lot as Lot, today)) return ['RET', 'QCQ']
+  if (product?.category === 'FINISHED') return ABC_FALLBACK[abc]
+  return ['RM']
+}
+
+/** Best free location for a lot: first zone of `storageZones` with a free, allowed position. */
+export function suggestStorage(
+  lot: Pick<Lot, 'id' | 'qcStatus' | 'shelfId' | 'position' | 'expiryDate'>,
+  product: Product | undefined,
+  abc: AbcClass,
+  allLots: Lot[],
+  today: string,
+): { zone: ZoneCode; shelf: string; position: number; preferred: ZoneCode } | null {
+  const zones = storageZones(lot, product, abc, today)
+  for (const zone of zones) {
+    const pos = suggestLocation(lot, product, zone, allLots, today)
+    if (pos) return { zone, ...pos, preferred: zones[0] }
+  }
+  return null
 }
 
 /** First free position in a zone that accepts the lot, or null. */

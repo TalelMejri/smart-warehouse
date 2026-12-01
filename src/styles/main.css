@@ -1,28 +1,61 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* shadcn/ui semantic tokens, mapped onto the Smart Warehouse brand palette. */
+@theme inline {
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-forest);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-canvas);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-canvas);
+  --color-muted-foreground: var(--color-ink-3);
+  --color-accent: var(--color-brand-50);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-crit);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line-strong);
+  --color-ring: var(--color-brand);
+}
+
 @theme {
   --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Derbigum Africa's brand typeface (derbigum-africa.com) for titles. */
+  --font-display: 'Poppins', 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Brand — from the brief */
-  --color-forest: #0c513b;
-  --color-forest-900: #073627;
-  --color-forest-700: #0a4532;
+  /* Brand — Derbigum Africa (derbigum-africa.com): navy #001134 (primary) and orange #FC671A (secondary).
+     "forest" is the primary (navy) family; "brand" the orange accent; "green" stays for success states. */
+  --color-forest: #001134;
+  --color-forest-900: #000a22;
+  --color-forest-700: #0b2050;
+  --color-sidebar: #001134;
+  --color-brand: #fc671a;
+  --color-on-brand: #001134;
+  --color-brand-600: #e8590c;
+  --color-brand-700: #c2410c;
+  --color-brand-50: #fff3eb;
+  --color-brand-100: #ffe1cc;
   --color-green: #159568;
   --color-green-700: #10774f;
   --color-green-50: #e8f5ef;
   --color-green-100: #cfeadf;
 
   /* Neutrals: cool industrial grey, charcoal ink */
-  --color-canvas: #f1f4f3;
+  --color-canvas: #f3f5f8;
   --color-surface: #ffffff;
-  --color-line: #dae1de;
-  --color-line-strong: #c3ccc8;
-  --color-ink: #1d2723;
-  --color-ink-2: #45524d;
-  --color-ink-3: #6b7873;
+  --color-line: #dde2ea;
+  --color-line-strong: #c6cdd8;
+  --color-ink: #141c2b;
+  --color-ink-2: #434d5f;
+  --color-ink-3: #667085;
 
   /* Signals */
   --color-warn: #b85a06;
@@ -49,6 +82,10 @@
     70% { box-shadow: 0 0 0 10px rgb(229 133 15 / 0); }
     100% { box-shadow: 0 0 0 0 rgb(229 133 15 / 0); }
   }
+  @keyframes route-progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+  }
   @keyframes slide-in {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
@@ -56,17 +93,56 @@
 }
 
 :root {
-  --zone-rec: #56688a;
-  --zone-ins: #23808f;
   --zone-qcq: #c27c12;
   --zone-rm: #159568;
-  --zone-sf: #3a74a8;
-  --zone-fg: #0c513b;
+  --zone-fga: #0c513b;
+  --zone-fgb: #2b6f8f;
+  --zone-fgc: #56688a;
   --zone-ret: #b23a32;
   --zone-pck: #73559e;
   /* "White tape" pattern = lot waiting for quality control (echoes the tape used on site). */
   --tape: repeating-linear-gradient(-45deg, #ffffff 0 5px, #f3c98b 5px 8px);
+  --chart-text: #434d5f;
+  --chart-grid: #eceff4;
+  --chart-tooltip: #141c2b;
+  --chart-surface: #ffffff;
   color-scheme: light;
+}
+
+/* Dark mode: same tokens, re-stepped on Derbigum navy. Toggled by the "dark" class on <html> (see src/stores/theme.ts). */
+.dark {
+  --color-forest: #2c4a8c;
+  --color-forest-900: #1d3366;
+  --color-forest-700: #3a5aa3;
+  --color-sidebar: #020817;
+  --color-brand-700: #ff8a4c;
+  --color-brand-50: #2b1608;
+  --color-brand-100: #4a2410;
+  --color-green: #2fb07c;
+  --color-green-700: #4fd19b;
+  --color-green-50: #0d2a20;
+  --color-green-100: #12392b;
+  --color-canvas: #070d1a;
+  --color-surface: #0f1729;
+  --color-line: #1f2a42;
+  --color-line-strong: #2f3c59;
+  --color-ink: #e8edf5;
+  --color-ink-2: #b4bfd0;
+  --color-ink-3: #8693a8;
+  --color-warn: #f5a524;
+  --color-warn-50: #2b1d08;
+  --color-warn-100: #3d2a0c;
+  --color-crit: #ff8a80;
+  --color-crit-50: #2e1212;
+  --color-crit-100: #431817;
+  --color-info: #7cb4f0;
+  --color-info-50: #10233d;
+  --tape: repeating-linear-gradient(-45deg, #3a2a10 0 5px, #8a6420 5px 8px);
+  --chart-text: #b4bfd0;
+  --chart-grid: #1f2a42;
+  --chart-tooltip: #020817;
+  --chart-surface: #0f1729;
+  color-scheme: dark;
 }
 
 html {
@@ -81,6 +157,13 @@ body {
 [dir='rtl'] body {
   font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
 }
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+[dir='rtl'] h1, [dir='rtl'] h2 {
+  letter-spacing: 0;
+}
 /* Codes (IDs, locations, lots) always read left-to-right, also in Arabic. */
 .code {
   font-family: var(--font-mono);
@@ -94,7 +177,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-green);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
@@ -121,44 +204,9 @@ body {
     @apply p-4;
   }
 
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-sm border px-3.5 py-2 text-sm font-medium transition-colors select-none
-      disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap;
-  }
-  .btn-primary {
-    @apply border-forest bg-forest text-white hover:bg-forest-700;
-  }
-  .btn-green {
-    @apply border-green bg-green text-white hover:bg-green-700;
-  }
-  .btn-secondary {
-    @apply border-line-strong bg-white text-ink hover:bg-canvas;
-  }
-  .btn-ghost {
-    @apply border-transparent bg-transparent text-ink-2 hover:bg-canvas hover:text-ink;
-  }
-  .btn-danger {
-    @apply border-crit bg-crit text-white hover:bg-crit-500;
-  }
-  .btn-warn {
-    @apply border-warn bg-warn text-white hover:bg-warn-500;
-  }
-  .btn-sm {
-    @apply px-2.5 py-1.5 text-[13px];
-  }
-  .btn-lg {
-    @apply px-5 py-3 text-base;
-  }
-
+  /* Buttons, inputs and selects are shadcn/ui components (src/components/ui). */
   .label {
     @apply mb-1 block text-[13px] font-medium text-ink-2;
-  }
-  .input {
-    @apply w-full rounded-sm border border-line-strong bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-3
-      focus:border-green focus:ring-2 focus:ring-green/25 focus:outline-none disabled:bg-canvas disabled:text-ink-3;
-  }
-  .input-error {
-    @apply border-crit;
   }
   .hint {
     @apply mt-1 text-xs text-ink-3;
@@ -181,11 +229,11 @@ body {
     @apply border-b border-line px-3 py-2.5 align-middle;
   }
   .table tbody tr:hover td {
-    @apply bg-green-50/40;
+    @apply bg-brand-50/60;
   }
 
   .kbd {
-    @apply rounded-xs border border-line-strong bg-white px-1.5 py-0.5 font-mono text-[11px] text-ink-2;
+    @apply rounded-xs border border-line-strong bg-surface px-1.5 py-0.5 font-mono text-[11px] text-ink-2;
   }
 
   .demo-badge {
@@ -193,11 +241,16 @@ body {
   }
 
   .link {
-    @apply font-medium text-green-700 underline-offset-2 hover:underline;
+    @apply font-medium text-brand-700 underline-offset-2 hover:underline;
   }
 }
 
 @media print {
   .no-print { display: none !important; }
-  body { background: #fff; }
+  body { background: #fff; color: #000; }
 }
+
+/* Native scrollbars follow the theme. */
+.dark ::-webkit-scrollbar { width: 10px; height: 10px; }
+.dark ::-webkit-scrollbar-thumb { background: #2f3c59; border-radius: 6px; border: 2px solid #070d1a; }
+.dark ::-webkit-scrollbar-track { background: #070d1a; }

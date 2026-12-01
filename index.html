@@ -1,19 +1,131 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="fr" dir="ltr">
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="./logo.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0C513B" />
-  <meta name="description"
-    content="Smart Warehouse — from paper-based operations to intelligent traceability. Interactive industrial warehouse simulation for an industrial technical challenge." />
-  <title>Smart Warehouse — Intelligent Traceability</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Smart Warehouse — stock traceability for Derbigum Africa: QR scan, warehouse map, QC gate, FIFO, daily count plan, alerts." />
+  <meta name="theme-color" content="#001134" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/ios/32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/ios/16.png" />
+  <link rel="apple-touch-icon" href="images/ios/180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Smart Warehouse" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Smart Warehouse — Derbigum Africa</title>
+  <script>
+    // Apply the saved theme before the first paint (no light flash in dark mode). See src/stores/theme.ts.
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('smart-warehouse:theme') || '"system"');
+        var dark = p === 'dark' || (p === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#020817');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Brand preloader — painted before any JavaScript. The same classes are reused by the React
+       loaders (src/components/ui/BrandLoader.tsx) so the hand-over is seamless. */
+    .swl {
+      --swl-bg: #f3f5f8; --swl-fg: #001134; --swl-muted: #667085; --swl-track: rgba(0, 17, 52, 0.1);
+      --swl-glow1: rgba(47, 90, 168, 0.16); --swl-glow2: rgba(252, 103, 26, 0.16);
+      display: flex; align-items: center; justify-content: center; min-height: 100dvh; padding: 24px;
+      background:
+        radial-gradient(600px 420px at 30% 20%, var(--swl-glow1), transparent 70%),
+        radial-gradient(520px 380px at 75% 80%, var(--swl-glow2), transparent 70%),
+        var(--swl-bg);
+      color: var(--swl-fg);
+      font-family: 'Poppins', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .dark .swl {
+      --swl-bg: #070d1a; --swl-fg: #ffffff; --swl-muted: #8693a8; --swl-track: rgba(255, 255, 255, 0.1);
+      --swl-glow1: rgba(11, 42, 110, 0.55); --swl-glow2: rgba(252, 103, 26, 0.14);
+    }
+    #preloader { position: fixed; inset: 0; z-index: 9999; transition: opacity 0.4s ease, visibility 0.4s ease; }
+    #preloader.swl-hide { opacity: 0; visibility: hidden; }
+    .swl-inline { min-height: 60vh; background: transparent; }
+    .swl-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .swl-mark { position: relative; width: 120px; height: 69px; animation: swl-breathe 2.4s ease-in-out infinite; }
+    .swl-mark::before {
+      content: ''; position: absolute; inset: -22px -18px; border-radius: 999px;
+      background: radial-gradient(closest-side, rgba(252, 103, 26, 0.28), transparent);
+      animation: swl-glow 2.4s ease-in-out infinite;
+    }
+    .swl-mark img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+    /* QR-style scan line sweeping over the mark */
+    .swl-scan {
+      position: absolute; left: -10%; right: -10%; height: 3px; top: 0; border-radius: 3px;
+      background: linear-gradient(90deg, transparent, #fc671a, transparent);
+      box-shadow: 0 0 12px 2px rgba(252, 103, 26, 0.55);
+      animation: swl-scan 1.6s ease-in-out infinite alternate;
+    }
+    .swl-name { margin-top: 22px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    .swl-brand { margin-top: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: #e8590c; }
+    .dark .swl-brand { color: #fc671a; }
+    .swl-track { position: relative; width: 168px; height: 3px; margin-top: 22px; overflow: hidden; border-radius: 3px; background: var(--swl-track); }
+    .swl-track span {
+      position: absolute; top: 0; bottom: 0; width: 40%; border-radius: 3px;
+      background: linear-gradient(90deg, #fc671a, #ff9a5c);
+      animation: swl-bar 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .swl-text { min-height: 20px; margin: 14px 0 0; font-size: 13px; color: var(--swl-muted); font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+    .swl-slow { display: none; margin-top: 14px; font-size: 13px; color: var(--swl-muted); font-family: system-ui, sans-serif; }
+    .swl-slow button {
+      margin-top: 10px; padding: 8px 16px; border: 0; border-radius: 6px; background: #fc671a; color: #001134;
+      font: 600 13px system-ui, sans-serif; cursor: pointer;
+    }
+    #preloader.swl-is-slow .swl-slow { display: block; }
+    @keyframes swl-breathe { 50% { transform: translateY(-3px) scale(1.03); } }
+    @keyframes swl-glow { 50% { opacity: 0.55; transform: scale(0.92); } }
+    @keyframes swl-scan { from { top: 4%; } to { top: 92%; } }
+    @keyframes swl-bar { from { left: -40%; } to { left: 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .swl-mark, .swl-mark::before, .swl-scan { animation: none; }
+      .swl-scan { top: 50%; }
+      .swl-track span { animation: none; left: 0; width: 100%; opacity: 0.5; }
+    }
+  </style>
 </head>
 
 <body>
-  <div id="app"></div>
-  <script type="module" src="/src/main.ts"></script>
+  <div id="preloader" class="swl" role="status" aria-live="polite" aria-label="Smart Warehouse">
+    <div class="swl-card">
+      <div class="swl-mark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABuCAMAAABGFOyrAAAA/1BMVEUjGR4kERAjFxYoHB5UIxheX2OKOh2kUirraiPgc0P5+/wuN04rVWFzQij/AACmXkZhXw+r7PZCJyWjo6VLOTN3CndZlKUM5f9DMC9q6elNQkpjaoZsknkAZsyiT0bWhlClV0a5udBFOUEfTz+q/1UiVYgtM0F//38A/wD8ZxkAAAD1aib0cy4bGhnQZzKwVyxpKBSQRyhSJhdVAAAvFg5LGQ1yNBpxOCQWCwt/AAA3FxDGXCwWBwoRBQwsFhamSykAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAChytYVAAAAQHRSTlMjouxi7RP+/v7+AxkT/gH+CwapCysEBwNMBEQSCgU6E2YLQhADD1kCAf4A/v3+/v7+/vYD+vj+/voC0v5yTpH+MlzrHgAACz1JREFUeNrtXIeWm7wSlhDNbVs2yd9ur2aEAJlm3N7/re4IsI0xuAGb5J4om+xJwuL5NH00I+L84Iv8BPB/BmC5cBYvNz/9ZBzX0zcCsFgs7v6ZJ0P93LLhXc7i8zfmAGFrdokDxksF8Jdy839Tf/z+uofhLD8OgLHZUlp5x1oPrEBux23cKr7/zSCb9XZLdanrepLo5XrbrjfEuJOsbgBIFu+8A8ELh0mbA7djdi41JfGfCKM0k34c7DwhBABwUItz/JsXxL6k282keNvwACaZh/SCSFjxcUZmzUHAXIS115bbyt6oHscBUs7VApifLvVviCLR6ZoogVoODWA9ww+0AEQ2QRtC/kt8PvdCa86TTWXvc5Uw2JZK31wJBFwhuY6h4AaCkBl7H5wDXzMxBz8VB4JZADxOA4Bg/U+y18h866nu48ZzXt/ztsW5Z0aUDM0BHeZcpt4cgi0hxCFbz84BzK1CCZbF3lOZKOLn9y0uAqkgLAYDsHR0jgA01AMvkrqUMhI2DzQUoUBjJH/zlL3JmYdyM7974eaAJenvA3JgGsEcdr7IRbfUSoAVionwYqnTDWGZj3sPMH9wcZFkvwwGgFAflLQ2kafMopeE4TO353P7QfIVcO7529dLYvQwgCmNvJx2aGD+fv9Mfccf3f3SQqGRziY10e0DANGCFpNSERjgKz9+XIDKl4wCdCtVHnwyugNgkQe37CEXsf6QCu+9Qs5JLzy69oVjaO+O0REA9Ue37uvIVFr+sATlAsmt6JcDD37T0veOHDBofEp/uxqo/TN93k2GFIJCivCLac866QbgMw34PXI98q1uCHIpynIEr1s5et5W9Zg8sP/BffSAiFbQFcEooH+o6DcRPGZVlSaD04/bF/idWYBBFn2hEVploRtdODC+n35E4HudEcxtGQYYqvOAdvIDNOGt6tqqhLZldqYf1UAq0zGq5Rp3AmBKGOBucwj2HLojiE0VPLLHQwlMGX27zdINv0Dogpu0SyxEInGSTmGcqQSq/Db44mZi0XEHAEQ71UUeRNIDm3tR5H0IAoio0SEaNbIKmUqwPU3TdMyIQ1fTxYewIFh3CKenWW5AjzLELTdkf17xnebSv3jwMVoweRjARKs7AB4ggL+CjYyg7yv4GC1YPwpAyb9dM49KdhCVHaWab88/BIBHHwMwXkcrnst91XTCKjZVQizw24cwAJPtiDhPdwEo6jo0tnm9DgV55ltWcT6I/rwCtbgDgAI72VDpVSiEhkQYPgxAcKcjI2yrJ96oKjwVAPChxBcypH+6CYBi05SsqYw90aeb7QwW5OQ2Dkxx62WwAt4n9T3wiut/d4wbALBMt0RJfW8y0guAgJ1qcROACY0C0btlgWGiiQYA6zBAo9mzZ+IruydXtr0CwKC+GMCsc9+CPoTIXmWXACwwZDBHA1h4DLkBepEjcRGA834W8vQVhZk9mTOhtQN4Og35e9Vgv69wlcsLSf1DNZOb1soXPQJYtgFgyVCZoef39eZ2AEvM2UfzHxgACtBgqTnsAXSXI2gHkBetBirxQH4U2A+ANiv0RfOaPqEfR8DNGPrZG97iBxbORp4LEIcVHpP28bm23o8dhXZHtj3XAGFGWPqJxS2bh6HrPvZuPHe1Yj5IWk+Op9ZntSnh4zG1F6dYULSvH0mbMvJN0apG4PdS+4JdWzS6qe0QVuJ9E6M64LO0LInCJTMTyTiJ0rDVE6pgoo98wGTOSwOAhVN3wlCYPnXCpqcWv2xC+A7PTjgfBVo7gpXehz1QVrQJgPMrFXWZNr2cbBRfV/Jr5ZrnXHZUsa5NY3oJh1CHSbMIGbIOAD+w2HSswGnimpEc7TcobQtHeNBDQApeW1mF+HC2Y/uTZgXAvuze1bZDTmUawmDhBJz2gp0AqOkwVMwGAgjFJR0GIUXp8biXhm1xp5CiMwARTdoAzOoAyqNFUETJywBWBxOJbQ2hNxiAXIKWTQAWzvpMQPmuZPlIphelFyoAsOcvtKAtLe6sxTxh48WNAGw0nzvVbIX9Y/JKNgJydVDntFXhub/jnWPpye0cUOchviWsOA2vhdk8TgppA+wBbFXV7sfd5zaoogMNUsKFH0Xh1f3P/UBRv1Z+wGuLnMDveg7FE3bWfdZihfbdm8K7qWGSB7rq4eVBmLZn1WjWOvpiEb2fdfOSfTrZbCLgxgodIvDNmUzDvKrU7IlF13AOAtre9PdHJlpqmXBjg2QchVHc1gdYpJXQPR1etABYONsddCvGFl3oF/bPDKCrCo9bObAoM+LhFkDX0lCt06meD7wMetiet/jyTkk997TXC42vi8GqWvuQEJNi6BTHyU1TB+8xup60xgCd6YciIbOhyzsaNeCkLrRJ+IBH7JHoVhUStYJWY2XOGgoBF1FH9uIB8fhq8zcJB0GAxlWoJnDo1qdCrnavL7EjWvBB5Kcr/RgIblp68E9xbWQTAnjAMx8tDmb6nRu6uEVfb5sf2EiLn9Fe6ZNYWS3zGK0mEkPaBzwY1AQoJLcNQCxUXz0/KxlWmoijW5KSyvbDTi8DdXjcDYz89e0THERLbH5SywvE3pZbujeKrHqBzYazQ3HYh0eef38WA9dbVC4AIM6nrazQiGNVbrQqxnws5A4axKRWYwERBA1CgsMPO0V+99NVK5vcN0NDVIMQ36e7rhZiFAM4jePnGs5j3avmOChXmlatDBdTF3xlIvnlHAzAXecM/CRqEpLcO8U0ZpquuiVUR2ucapr7DJaPKfm+zBKVG5t/ygghapp32hBrI/XqDXb+EnQEYnV6/p8PUzZ4DOQbFsRjuNxreb1bZUwoFstx4tSaubhCH4cY9gSgyJt6MR+m6l87V0MmrSqzkF7g4/TbaCRW3i6Y4YCqDNWqGiOMTRNvJYozhXIGDVF6lhXjw24oqtXQfzw2R0Y0F2d9fYm5olWfZsNRR1/6O9VOpBjgutFIkaIOdAIZaqE+m+kyQqJTt1z036za2oiOabOmOEwc4PwxLmuW6Aqmm6aK46F3+DjVX7N8AMAiF6TkeVQMzjbl+4GPK0mQfDfVny3TjP0opLjWjDHiMEU3EqN+ucqMjLNjVYL7pOhoY2xNDyjxeZeSscMqhRyIydPjk3zY74cGpqXnLB/+VXSrhfI209Pq/CmpUOUaDs5WsmPphpsb4/AsK5AWK2/H2h5rGyCnD3Hg8P/bTOaDtLzFUeUc4qPRcyK3h1K3Giw/AigYsPi6OermXjNf1BSso1UeVQD+sz6mz8iBDgCK3j81DWx6an48FyY4MRtqlhy1NqL1MXRWB1At4Z+aFuqGJwCqdcLzgvp9HFiSYiYYQUg/CawSR2kbkfQgkRmlbHredudqlwDQCgnUPSJgqqdvfRQhHmwvjhSTmyY31HolqHJ4h0GmJofzlWX07Y1tyNRpGuKnFQDauA7AoiePHlfOyAoAENR56jyOu6xcf/H1X9PpZDLB39Ovx+s8zldalex8MpvFrQBOmYVFKt7aHPH4AMTy/DqO5bL1Xo+qBJX7yqqCsW7mgKYpiqqOXVV0ex+I/ozr2rzTHoCmvlh+knu07nxWocrIHynpT5GiL9UalVKCb3G7DdHcgydz89GXPxVkwVnjmFFRFk37gj8rq57Te+tJhO6dWWQU9xNjA42yvGH712yfr9rqJopGEdJSxRlSPZfmz/Sb3S+UO1tyKIewuLjRA/3eqVyTig6Py3GdcqGzj9j3ckHSmEUqeLOCJNqejlN9wgtXcBKHMnLISNSDFgaTOv3lO7rhySBrJBVdRxO88engAkaFWwwKv/wYV1QZV/3o9wIAgzdyy51QywVedXLLkz8vCfsJ4CeAnwB+AugE4H887R0b1TQUzwAAAABJRU5ErkJggg==" alt="" /><span class="swl-scan"></span></div>
+      <div class="swl-name">Smart Warehouse</div>
+      <div class="swl-brand">DERBIGUM AFRICA</div>
+      <div class="swl-track"><span></span></div>
+      <div class="swl-slow"><div id="swl-slow-text"></div><button type="button" id="swl-reload"></button></div>
+    </div>
+  </div>
+  <script>
+    // Safety net: if the app has not started after 15 s (very slow network, blocked script), offer a reload.
+    (function () {
+      var T = {
+        en: ['Taking longer than usual…', 'Reload'],
+        fr: ['Le chargement prend plus de temps que prévu…', 'Recharger'],
+        ar: ['يستغرق التحميل وقتاً أطول من المعتاد…', 'إعادة التحميل'],
+      };
+      setTimeout(function () {
+        var el = document.getElementById('preloader');
+        if (!el || el.classList.contains('swl-hide')) return;
+        var l = 'en';
+        try { l = JSON.parse(localStorage.getItem('smart-warehouse:locale') || '"en"'); } catch (e) {}
+        var t = T[l] || T.en;
+        document.getElementById('swl-slow-text').textContent = t[0];
+        var b = document.getElementById('swl-reload');
+        b.textContent = t[1];
+        b.onclick = function () { location.reload(); };
+        el.classList.add('swl-is-slow');
+      }, 15000);
+    })();
+  </script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 
 </html>

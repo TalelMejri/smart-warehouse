@@ -1,7 +1,4 @@
-import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
-import { loadPref, savePref } from '@/services/storage'
-import { OPERATORS } from '@/data/layout'
+import { create } from 'zustand'
 
 export type ToastKind = 'success' | 'error' | 'warning' | 'info'
 export interface Toast {
@@ -11,25 +8,34 @@ export interface Toast {
   detail?: string
 }
 
-export const useUiStore = defineStore('ui', () => {
-  const saved = loadPref('operator', 'WH-01')
-  const operatorId = ref(OPERATORS.some((o) => o.id === saved && o.role !== 'SYSTEM') ? saved : 'WH-01')
-  const navOpen = ref(false)
-  const searchOpen = ref(false)
-  const toasts = ref<Toast[]>([])
-  let seq = 0
+interface UiState {
+  /** Operator code of the signed-in employee (set by the session), recorded in every event. */
+  operatorId: string
+  navOpen: boolean
+  searchOpen: boolean
+  toasts: Toast[]
+  setOperator: (id: string) => void
+  setNavOpen: (open: boolean) => void
+  setSearchOpen: (open: boolean) => void
+  notify: (kind: ToastKind, title: string, detail?: string, ms?: number) => void
+  dismiss: (id: number) => void
+}
 
-  watch(operatorId, (v) => savePref('operator', v))
+let seq = 0
 
-  function notify(kind: ToastKind, title: string, detail?: string, ms = 4800) {
+export const useUiStore = create<UiState>((set, get) => ({
+  operatorId: '',
+  navOpen: false,
+  searchOpen: false,
+  toasts: [],
+  setOperator: (operatorId) => set({ operatorId }),
+  setNavOpen: (navOpen) => set({ navOpen }),
+  setSearchOpen: (searchOpen) => set({ searchOpen }),
+  notify: (kind, title, detail, ms = 4800) => {
     const id = ++seq
-    toasts.value.push({ id, kind, title, detail })
-    if (toasts.value.length > 4) toasts.value.shift()
-    setTimeout(() => dismiss(id), kind === 'error' ? ms + 1800 : ms)
-  }
-  function dismiss(id: number) {
-    toasts.value = toasts.value.filter((t) => t.id !== id)
-  }
-
-  return { operatorId, navOpen, searchOpen, toasts, notify, dismiss }
-})
+    const toasts = [...get().toasts, { id, kind, title, detail }]
+    set({ toasts: toasts.length > 4 ? toasts.slice(-4) : toasts })
+    setTimeout(() => get().dismiss(id), kind === 'error' ? ms + 1800 : ms)
+  },
+  dismiss: (id) => set({ toasts: get().toasts.filter((t) => t.id !== id) }),
+}))

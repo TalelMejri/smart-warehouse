@@ -1,0 +1,128 @@
+rules_version = '2';
+
+// Smart Warehouse — Firestore security rules.
+// Every read and write requires a signed-in, ACTIVE employee whose role is stored in users/{uid}.
+// Roles: SUPERVISOR, STOREKEEPER, QC_INSPECTOR, PRODUCTION, SHIPPING.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userPath() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+    function profile() { return get(userPath()).data; }
+    function isActive() { return signedIn() && exists(userPath()) && profile().active == true; }
+    function hasRole(roles) { return isActive() && profile().role in roles; }
+    function isSupervisor() { return hasRole(['SUPERVISOR']); }
+    function bootstrapPath() { return /databases/$(database)/documents/meta/bootstrap; }
+
+    function validProfile(d) {
+      return d.keys().hasOnly(['name', 'email', 'role', 'code', 'active', 'createdAt', 'createdBy'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.email is string
+        && d.role in ['SUPERVISOR', 'STOREKEEPER', 'QC_INSPECTOR', 'PRODUCTION', 'SHIPPING']
+        && d.code is string && d.active is bool;
+    }
+
+    // ---- First-time setup flag: readable by anyone, created once together with the first supervisor.
+    match /meta/bootstrap {
+      allow get: if true;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && getAfter(userPath()).data.role == 'SUPERVISOR';
+      allow update, delete: if false;
+    }
+
+    // ---- Employees: managed by supervisors only. Accounts are deactivated, never deleted.
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isSupervisor());
+      allow list: if isSupervisor();
+      allow create: if validProfile(request.resource.data) && (
+        isSupervisor()
+        || (signedIn() && request.auth.uid == uid
+            && !exists(bootstrapPath()) && existsAfter(bootstrapPath())
+            && request.resource.data.role == 'SUPERVISOR' && request.resource.data.active == true)
+      );
+      // A supervisor cannot demote or deactivate their own account (no lock-out).
+      allow update: if isSupervisor() && validProfile(request.resource.data)
+        && request.resource.data.email == resource.data.email
+        && (uid != request.auth.uid || (request.resource.data.role == 'SUPERVISOR' && request.resource.data.active == true));
+      allow delete: if false;
+    }
+
+    // ---- Shared state header: revision counter (optimistic concurrency), settings, ID counters.
+    match /meta/state {
+      allow read: if isActive();
+      allow create: if isSupervisor();
+      allow update: if isSupervisor() || (isActive()
+        && request.resource.data.rev == resource.data.rev + 1
+        && request.resource.data.settings == resource.data.settings
+        && request.resource.data.version == resource.data.version
+        && request.resource.data.updatedBy == profile().code);
+      allow delete: if false;
+    }
+
+    match /products/{id} {
+      allow read: if isActive();
+      allow create, update: if hasRole(['SUPERVISOR', 'STOREKEEPER']);
+      allow delete: if isSupervisor();
+    }
+
+    match /lots/{id} {
+      allow read: if isActive();
+      // New lots start pending QC; production picking creates sub-lots of an approved lot.
+      allow create: if isSupervisor() || (hasRole(['STOREKEEPER', 'PRODUCTION']) && (
+        request.resource.data.qcStatus == 'PENDING_QC'
+        || (request.resource.data.parentLotId is string
+            && get(/databases/$(database)/documents/lots/$(request.resource.data.parentLotId)).data.qcStatus == 'APPROVED')
+      ));
+      allow update: if isSupervisor() || (isActive()
+        // only a QC inspector decides, under their own code; anyone may record the automatic expiry flag
+        && (request.resource.data.qcStatus == resource.data.qcStatus
+            || request.resource.data.qcStatus == 'EXPIRED'
+            || (hasRole(['QC_INSPECTOR']) && resource.data.qcStatus == 'PENDING_QC'
+                && request.resource.data.qcStatus in ['APPROVED', 'REJECTED']
+                && request.resource.data.qcBy == profile().code))
+        // stock can only go down outside a supervisor adjustment
+        && request.resource.data.quantity <= resource.data.quantity);
+      allow delete: if isSupervisor();
+    }
+
+    // ---- Audit trail: append-only; events are recorded under the employee's own operator code.
+    match /events/{id} {
+      allow read: if isActive();
+      allow create: if isSupervisor() || (isActive() && (
+        request.resource.data.operatorId == profile().code
+        || (request.resource.data.operatorId == 'SYSTEM' && request.resource.data.type == 'EXPIRY_FLAG')
+      ));
+      allow update: if false;
+      allow delete: if isSupervisor();
+    }
+
+    match /alerts/{id} {
+      allow read: if isActive();
+      allow create: if isActive();
+      // Manual resolution is a supervisor decision; the rule engine may auto-resolve.
+      allow update: if isSupervisor() || (isActive()
+        && (request.resource.data.resolution != 'MANUAL' || resource.data.resolution == 'MANUAL'));
+      allow delete: if isSupervisor();
+    }
+
+    // ---- Cycle counts: recorded under the counter's own code. A recount by ANOTHER storekeeper that matches
+    // the system may only mark the earlier count as a counting error (status DISCREPANCY → CLEARED);
+    // adjusting a confirmed discrepancy is a supervisor decision.
+    match /counts/{id} {
+      allow read: if isActive();
+      allow create: if isSupervisor() || (hasRole(['STOREKEEPER']) && request.resource.data.operatorId == profile().code);
+      allow update: if isSupervisor() || (hasRole(['STOREKEEPER'])
+        && resource.data.status == 'DISCREPANCY' && request.resource.data.status == 'CLEARED'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && resource.data.operatorId != profile().code);
+      allow delete: if isSupervisor();
+    }
+
+    match /notifications/{id} {
+      allow read: if isActive();
+      allow create, update: if isActive();
+      allow delete: if isSupervisor();
+    }
+  }
+}
