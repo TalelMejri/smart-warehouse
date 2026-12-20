@@ -1,0 +1,622 @@
+% =====================================================================
+%  LOGISPARK — Phase 2 Technical Report (TSYP14 · IEEE IAS Challenge)
+%  Compile:  pdflatex logispark_report.tex   (twice, for the table of contents)
+%  Figures:  ./figures/*.png  (screenshots of the live application)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,top=2.1cm,bottom=2.0cm,left=2.0cm,right=2.0cm,headsep=0.6cm,footskip=0.9cm]{geometry}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{amsmath}
+\usepackage[shortlabels]{enumitem}
+\usepackage{caption,subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.misc,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{float}
+
+% ---------------------------------------------------------------- colours
+% Brand accent = LOGISPARK logo orange (names kept from the first green draft).
+\definecolor{lsgreen}{HTML}{C2410C}     % dark logo orange (title, headings, diagram lines)
+\definecolor{lsgreenlight}{HTML}{FFF1E8} % light logo orange (diagram fills)
+\definecolor{lsok}{HTML}{1F7A4D}        % "solved" badges stay green
+\definecolor{lsred}{HTML}{8F1D12}
+\definecolor{lsamber}{HTML}{FDF3DC}
+\definecolor{lsamberline}{HTML}{E2B13C}
+\definecolor{lsorange}{HTML}{FC671A}     % Derbigum orange
+\definecolor{lsnavy}{HTML}{001134}       % Derbigum navy
+\definecolor{lsgrey}{HTML}{F2F2F2}
+
+% ---------------------------------------------------------------- layout
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.3em,topsep=2pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\captionsetup[sub]{font=footnotesize,skip=2pt,justification=centering}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+\titleformat{\section}{\Large\rmfamily\color{lsgreen}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\rmfamily\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize\textsc{TSYP14 Technical Challenge} \;·\; IEEE IAS \;·\; LOGISPARK}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcommand{\B}[1]{\textcolor{lsred}{\textbf{B#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% TikZ styles shared by the process diagrams
+\tikzset{
+  pstep/.style={draw=lsgreen,fill=lsgreenlight,rounded corners=2pt,minimum width=2.62cm,minimum height=1.0cm,
+               align=center,font=\scriptsize,inner sep=2pt},
+  stepdark/.style={pstep,fill=lsgreen,text=white},
+  flow/.style={-{Stealth[length=4pt]},draw=lsgreen,thick},
+  badge/.style={circle,fill=lsred,text=white,font=\tiny\bfseries,inner sep=1pt,minimum size=11pt},
+  okbadge/.style={rounded corners=5pt,fill=lsok,text=white,font=\tiny\bfseries,inner sep=1.5pt,minimum height=10pt},
+  box/.style={draw=lsgreen,rounded corners=2pt,align=center,font=\scriptsize,inner sep=3pt},
+}
+
+\begin{document}
+
+% =====================================================================
+%  COVER
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\footnotesize\textsc{TSYP14 Technical Challenge} \;·\; IEEE IAS \;·\; LOGISPARK}\par
+\vspace{0.3cm}\rule{\textwidth}{0.4pt}\par
+\vspace{0.9cm}
+\includegraphics[height=3.0cm]{figures/logispark-mark.png}\par
+\vspace{0.3cm}
+{\fontsize{40}{46}\selectfont\bfseries\color{lsgreen} LOGISPARK\par}
+\vspace{0.7cm}
+{\LARGE\color{lsgreen} From Paper to Scan:\par}
+\vspace{0.25cm}
+{\Large\color{lsgreen} Intelligent Warehouse Organization,\\[2pt] Traceability \& Inventory Optimization\par}
+\vspace{0.7cm}
+\rule{4.5cm}{0.4pt}\par
+\vspace{0.4cm}
+{\large An AI-Assisted Approach to Smarter\\ Warehouse Management\par}
+\vspace{0.9cm}
+{\color{lsgreen}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.6cm}
+{\Large\bfseries Phase 2 Technical Report\par}
+\vspace{0.2cm}
+{\normalsize Methodology \;·\; Solution Design \;·\; Proof of Concept\par}
+\vspace{0.8cm}
+{\large\bfseries Industrial Partner\par}
+\vspace{0.15cm}
+{\large Derbigum Africa\par}
+\vspace{0.4cm}
+\includegraphics[height=3.2cm]{figures/derbigum-logo.png}\par
+\vfill
+{\large\bfseries Anonymous Submission\par}
+{\normalsize December 2026\par}
+\end{titlepage}
+
+% =====================================================================
+%  TABLE OF CONTENTS
+% =====================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\begingroup
+\renewcommand{\contentsname}{Table of Contents}
+\setlength{\parskip}{1pt}
+\tableofcontents
+\endgroup
+\vspace{0.6cm}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\multicolumn{2}{@{}l}{\bfseries Abbreviations}\\[2pt]
+ABC & Classification by rotation (A = fast movers)\\
+FIFO / FEFO & First In, First Out / First Expired, First Out\\
+GPAO & Computer-aided production management\\
+KPI & Key Performance Indicator\\
+OF & Manufacturing order (\emph{ordre de fabrication})\\
+PoC & Proof of Concept\\
+PWA & Progressive Web App (installable web application)\\
+QC & Quality Control\\
+QAD & Enterprise Resource Planning (ERP) used by Derbigum Africa\\
+\end{tabular}
+\end{center}
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =====================================================================
+\section{Industrial Problem}
+% =====================================================================
+\subsection{Industrial Context and Problem Statement}
+Derbigum Africa manufactures waterproofing and insulation materials for construction. Its chemical-based
+products are sensitive to storage conditions and flow through receiving inspection, QC, storage, picking and
+production supply. Stock is managed in QAD (ERP) under FIFO, with four types of paper slips (entry, exit,
+transfer, picking). A 2026 site visit revealed four difficulties:
+\begin{itemize}
+  \item \textbf{Stock traceability:} physical stock is not always updated promptly or reliably in QAD.
+  \item \textbf{Warehouse organization:} storage areas overlap; products may be misplaced or hard to locate.
+  \item \textbf{Inventory management:} the physical inventory takes place about every six months, and many
+        expired or soon-to-expire products are found only at that moment.
+  \item \textbf{Quality control:} products awaiting QC are identified by white tape, which gives no digital
+        visibility of their status; a product awaiting QC was reportedly sent to a customer.
+\end{itemize}
+These difficulties lead to stock discrepancies, longer search times, picking errors and possible dispatch before
+quality release.
+
+\subsection{Objectives and Scope}
+LOGISPARK improves warehouse management from reception to dispatch (storage, internal movements and inventory
+monitoring) through QR-code traceability combined with rule-based intelligent inventory management. It aims to:
+(i)~digitalize movements and eliminate paper records; (ii)~improve product identification, traceability and
+inventory accuracy; (iii)~apply ABC classification, FIFO and FEFO and recommend storage locations;
+(iv)~replace the twice-yearly full inventory by a \emph{continuous, risk-based} inventory that ranks the locations
+by error risk and issues daily count tasks (e.g.\ ``count these 10 locations''); (v)~detect anomalies and raise
+alerts; (vi)~support decisions with dashboards and KPIs.
+\textbf{Scope:} raw materials, packaging and finished products of the warehouse; production planning (GPAO) and
+suppliers are outside the scope.
+
+% =====================================================================
+\section{AS-IS Process Mapping}
+% =====================================================================
+\subsection{AS-IS Process Flow, Information Flow and Bottlenecks}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.32cm]
+  \node[pstep] (s1) {\textbf{1 · Arrival}\\ bulk / tanker / packed};
+  \node[pstep,right=of s1] (s2) {\textbf{2 · Inspection}\\ receiving check};
+  \node[pstep,right=of s2] (s3) {\textbf{3 · Receiving desk}\\ office stage};
+  \node[pstep,right=of s3] (s4) {\textbf{4 · QC}\\ white tape = waiting};
+  \node[pstep,right=of s4] (s5) {\textbf{5 · MP storage}\\ FIFO, QAD};
+  \node[pstep,below=0.75cm of s1] (s6) {\textbf{6 · GPAO}\\ production planning};
+  \node[pstep,right=of s6] (s7) {\textbf{7 · OF}\\ manufacturing order};
+  \node[pstep,right=of s7] (s8) {\textbf{8 · Picking list}\\ paper list};
+  \node[pstep,right=of s8] (s9) {\textbf{9 · Production}\\ materials supplied};
+  \node[pstep,right=of s9] (s10) {\textbf{10 · FP storage}\\ finished products};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s6/s7,s7/s8,s8/s9,s9/s10} \draw[flow] (\a) -- (\b);
+  \draw[flow] (s5.south) -- ++(0,-0.33) -| (s6.north);
+  \node[draw=lsamberline,fill=lsamber,rounded corners=2pt,minimum width=14.3cm,minimum height=0.8cm,align=center,
+        font=\scriptsize,below=0.45cm of s8] (info)
+        {\textbf{INFORMATION FLOW}\\ paper slips (entry, exit, transfer, picking) $\rightarrow$ manual QAD update $\rightarrow$ QAD stock record};
+  \node[badge] at (s4.north east) {B1};
+  \node[badge] at (s5.north east) {B2};
+  \node[badge] at (s5.south east) {B3};
+  \node[badge] at (s10.north east) {B2};
+  \node[badge] at (s10.south east) {B3};
+  \node[badge] at (info.north east) {B4};
+\end{tikzpicture}
+\caption{AS-IS warehouse process at Derbigum Africa (site visit 2026), with bottlenecks B1--B4 placed on the flow.}
+\label{fig:asis}
+\end{figure}
+
+\begin{itemize}
+  \item \B{1} -- Step 4: QC holds are marked only by white tape and are not visible in the system.
+  \item \B{2} -- Steps 5, 10: wrong placement (new stock behind old) and outdoor storage make items hard to find.
+  \item \B{3} -- Steps 5, 10: expired stock is found only at the six-monthly inventory.
+  \item \B{4} -- Information flow: paper slips mean that QAD is not updated in time.
+\end{itemize}
+
+\subsection{Root Causes and Baseline KPIs}
+The bottlenecks come from five underlying causes (Figure~\ref{fig:ishikawa}); Table~\ref{tab:baseline} gives
+the reference values used to evaluate LOGISPARK.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[cause/.style={box,fill=lsgreenlight,text width=3.1cm}]
+  \draw[thick,lsgreen,-{Stealth[length=6pt]}] (0,0) -- (11.2,0);
+  \node[box,fill=lsgreen,text=white,font=\scriptsize\bfseries,text width=2.9cm,anchor=west] at (11.25,0)
+       {Limited warehouse visibility and control};
+  \node[cause] (c1) at (1.6,1.45) {\textbf{Manual processes}\\ paper records of movements};
+  \node[cause] (c2) at (5.4,1.45) {\textbf{Limited traceability}\\ no live ID of items and locations};
+  \node[cause] (c3) at (9.2,1.45) {\textbf{Storage organization}\\ limited space, overlapping areas};
+  \node[cause] (c4) at (3.5,-1.45) {\textbf{Inventory monitoring}\\ periodic checks limit verification};
+  \node[cause] (c5) at (7.3,-1.45) {\textbf{Quality management}\\ visual indicators hide status};
+  \foreach \c/\x in {c1/2.8,c2/6.6,c3/10.4} \draw[lsgreen] (\c.south) -- (\x,0);
+  \foreach \c/\x in {c4/4.7,c5/8.5} \draw[lsgreen] (\c.north) -- (\x,0);
+\end{tikzpicture}
+\caption{Root-cause analysis (Ishikawa diagram) of limited warehouse visibility and control.}
+\label{fig:ishikawa}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{0.92\textwidth}{@{}L{4.6cm}Y@{}}
+\toprule
+\textbf{KPI} & \textbf{Current situation (site visit 2026)}\\
+\midrule
+Product search time & About 30 min for a misplaced product (team estimate)\\
+Physical inventory frequency & Twice a year (full count)\\
+Movement documentation & 4 types of paper slips (entry, exit, transfer, picking)\\
+Stock traceability & Partially dependent on manual records\\
+Stock record accuracy & Not quantified\\
+QC status visibility & White tape only, not in the system\\
+Expiry monitoring & In the ERP; expired lots found at the inventory\\
+\bottomrule
+\end{tabularx}
+\caption{Baseline KPIs. Values are site-visit estimates to be confirmed by on-site measurement.}
+\label{tab:baseline}
+\end{table}
+
+% =====================================================================
+\section{Research, State of the Art \& Solution Selection}
+% =====================================================================
+\subsection{Existing Technologies}
+\textbf{Literature.} Inventory records are often wrong: 65\,\% of about 370\,000 retail inventory records were
+inaccurate~\cite{dehoratius}. RFID visibility reduced record inaccuracy by about 26\,\% \cite{hardgrave}, but not
+for backroom stock~\cite{goyal}, which is the situation closest to a plant warehouse. Surveys of IoT inventory
+systems (RFID, scanners, WMS) show that every approach depends on reliable data capture at each movement~\cite{iot}.
+\textbf{Technologies.} Barcodes and QR codes identify items by optical scanning~\cite{iso18004}; UHF RFID reads
+tags by radio without line of sight; computer vision detects products from cameras; IoT sensors and AI forecasting
+support monitoring and anomaly detection. Cycle counting -- counting a few locations every day, prioritized by
+value, activity and past errors -- is the established alternative to a full periodic inventory.
+\textbf{Standards.} ISO~9001:2015 §8.5.2 requires products to be identified with their status and
+traceability~\cite{iso9001}; ISO/IEC~18004 specifies the QR code used on the labels~\cite{iso18004}.
+\textbf{Industrial practice.} When space runs out, companies rent storage from third-party logistics providers
+(3PL)~\cite{gs13pl}, at the price of rental fees and less direct control. \textbf{Gap:} the evidence is mostly from
+retail, RFID is unproven for backroom stock, and 3PL space is costly; an affordable lot-level traceability
+solution for a plant warehouse is missing.
+
+\subsection{Comparative Analysis of the Alternatives}
+Three solutions were compared on five weighted criteria (Table~\ref{tab:compare}). Cost and feasibility weigh most
+for a plant-scale solution, while performance and reliability cover the bottlenecks B1--B4.
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Criterion} & \textbf{Weight} & \textbf{A · QR app} & \textbf{B · RFID} & \textbf{C · Vision}\\
+\midrule
+Technical performance & 25\,\% & 4 & 5 & 3\\
+Cost & 25\,\% & 5 & 2 & 2\\
+Feasibility / complexity & 20\,\% & 5 & 3 & 2\\
+Reliability / safety (chemicals, humidity) & 15\,\% & 4 & 3 & 2\\
+Sustainability / scalability & 15\,\% & 4 & 4 & 3\\
+\midrule
+\rowcolor{lsgreenlight}\textbf{Weighted score} & \textbf{100\,\%} & \textbf{4.45} & \textbf{3.40} & \textbf{2.40}\\
+\bottomrule
+\end{tabular}
+\caption{Weighted comparison of the candidate solutions (1 = poor, 5 = best).}
+\label{tab:compare}
+\end{table}
+
+\subsection{Selected Approach and Technical Justification}
+Approach A, a QR-code application, obtains the highest score (4.45/5 against 3.40 for RFID and 2.40 for computer
+vision). It scores highest on cost and feasibility, which together weigh 45\,\% of the decision, and it is not
+affected by the chemicals and humidity that disturb RFID reads. It loses one point to RFID on technical
+performance: a QR system knows only the last \emph{scanned} location. This trade-off is mitigated in the design
+by (1)~a QC gate that blocks any exit of an unreleased lot, (2)~rule-based alerts on missing locations, expiry
+and FIFO, and (3)~a daily risk-based cycle count that finds record errors continuously instead of twice a year.
+The application is delivered as an installable web app (PWA): it runs on the smartphones and computers already
+on site, so the only hardware cost is printed QR labels.
+
+% =====================================================================
+\section{Solution Development: the TO-BE Process}
+% =====================================================================
+\subsection{TO-BE Workflow, Warehouse Zones, ABC Storage and Operators}
+In the TO-BE process (Figure~\ref{fig:tobe}) every physical step is matched by a scan or a form in the
+application, which validates the business rules, updates the shared stock record and writes an audit event.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.32cm]
+  \node[pstep] (s1) {\textbf{1 · Arrival}\\ QR label per lot};
+  \node[pstep,right=of s1] (s2) {\textbf{2 · Inspection}\\ receiving check};
+  \node[pstep,right=of s2] (s3) {\textbf{3 · Receipt}\\ digital entry, QCQ zone};
+  \node[stepdark,right=of s3] (s4) {\textbf{4 · QC gate}\\ status in the app};
+  \node[stepdark,right=of s4] (s5) {\textbf{5 · MP storage}\\ suggested location};
+  \node[pstep,below=0.75cm of s1] (s6) {\textbf{6 · GPAO}\\ planning (unchanged)};
+  \node[pstep,right=of s6] (s7) {\textbf{7 · OF}\\ order reference};
+  \node[stepdark,right=of s7] (s8) {\textbf{8 · Picking}\\ FIFO in the app};
+  \node[pstep,right=of s8] (s9) {\textbf{9 · Production}\\ supply scanned};
+  \node[stepdark,right=of s9] (s10) {\textbf{10 · FP storage}\\ ABC zone, dispatch};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s6/s7,s7/s8,s8/s9,s9/s10} \draw[flow] (\a) -- (\b);
+  \draw[flow] (s5.south) -- ++(0,-0.33) -| (s6.north);
+  \node[draw=lsgreen,fill=lsgreenlight,rounded corners=2pt,minimum width=14.3cm,minimum height=0.8cm,align=center,
+        font=\scriptsize,below=0.45cm of s8] (info)
+        {\textbf{DIGITAL INFORMATION FLOW}\\ scan at each move $\rightarrow$ one shared record (location, QC status, expiry, history) $\rightarrow$ alerts, daily count plan, KPIs};
+  \node[okbadge] at (s4.north east) {\checkmark B1};
+  \node[okbadge] at (s5.north east) {\checkmark B2};
+  \node[okbadge] at (s5.south east) {\checkmark B3};
+  \node[okbadge] at (s10.north east) {\checkmark B2};
+  \node[okbadge] at (s10.south east) {\checkmark B3};
+  \node[okbadge] at (info.north east) {\checkmark B4};
+\end{tikzpicture}
+\caption{TO-BE process: dark steps are controlled by application rules; each bottleneck has a digital answer.}
+\label{fig:tobe}
+\end{figure}
+
+\textbf{Warehouse zones.} The warehouse is modelled as 7 zones, 41 shelves and 82 pallet positions
+(location code \texttt{ZONE-Zrow-Sshelf-Pposition}, e.g.\ \texttt{RM-Z02-S02-P1}). Each zone accepts only given
+product categories and QC states; the rule is checked at every put-away and transfer, which removes overlapping
+areas (B2).
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lL{4.1cm}YY@{}}
+\toprule
+\textbf{Zone} & \textbf{Role} & \textbf{Accepted categories} & \textbf{Accepted QC states}\\
+\midrule
+QCQ & QC quarantine (every receipt lands here) & all & pending, rejected, expired\\
+RM & Raw materials \& packaging & raw material, packaging & approved\\
+PCK & Production picking (staging) & raw material, packaging & approved\\
+FGA / FGB / FGC & Finished goods, class A / B / C (A next to the dispatch door) & finished products & approved\\
+RET & Returns \& rejected & all & rejected, expired\\
+\bottomrule
+\end{tabularx}
+\caption{Zones and placement rules (hard rules: a violation is refused by the application).}
+\label{tab:zones}
+\end{table}
+
+\textbf{ABC storage.} Finished products are classified by rotation: picks over the last 12 months (ERP history
+plus dispatches recorded in the app) are sorted in descending order and accumulated; class A covers up to 80\,\%
+of cumulative picks, B up to 95\,\%, C the rest; a new product starts in B. In the PoC data, 4 references form
+class A (77\,\% of picks), 3 class B and 3 class C. Class A is stored next to the dispatch door, which shortens
+handling paths; a lot found outside its class zone produces a relocation suggestion.
+
+\textbf{Operators.} Each employee signs in with a personal account; the role decides the menu, the allowed
+operations and the server-side security rules, and every event records the operator code (e.g.\ \texttt{QC-01}).
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Role (code)} & \textbf{Main operations}\\
+\midrule
+Storekeeper (WH) & receive, register products, put away, transfer, return/scrap, daily cycle counts, print QR labels\\
+QC inspector (QC) & \emph{only role} that approves or rejects a lot (decision stored with operator and time)\\
+Production (PRD) & declare production output, pick materials for a manufacturing order (FIFO), confirm supply to the line\\
+Shipping (SHP) & customer dispatch of released finished goods, transfers of finished goods\\
+Supervisor (SUP) & all operations, stock adjustments with root cause, alerts, settings, employees, KPI dashboard\\
+\bottomrule
+\end{tabularx}
+\caption{Roles and permissions (enforced in the interface and by the database security rules).}
+\label{tab:roles}
+\end{table}
+
+\subsection{System Architecture and Data Model}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.45cm,
+  layer/.style={draw=lsgreen,rounded corners=3pt,fill=lsgreenlight,align=center,font=\scriptsize,inner sep=4pt},
+  mod/.style={draw=lsgreen,fill=white,rounded corners=2pt,font=\tiny,align=center,minimum height=0.55cm,text width=2.05cm}]
+  % clients
+  \node[layer,text width=2.9cm,minimum height=2.6cm] (cli) {\textbf{Clients}\\[2pt] smartphones, tablets, PCs\\ installable app (PWA)\\ camera = QR scanner\\ printed QR labels\\ EN / FR / AR, light/dark};
+  % app
+  \node[draw=lsgreen,rounded corners=3pt,right=1.15cm of cli,minimum width=7.1cm,minimum height=2.6cm] (app) {};
+  \node[font=\scriptsize\bfseries,anchor=north] at (app.north) {Web application (React + TypeScript)};
+  \node[mod] (m1) at ($(app.center)+(-2.3,0.35)$) {QC gate \& FIFO};
+  \node[mod,right=0.15cm of m1] (m2) {Placement \& ABC};
+  \node[mod,right=0.15cm of m2] (m3) {Alert engine};
+  \node[mod,below=0.15cm of m1] (m4) {Risk-based count plan};
+  \node[mod,below=0.15cm of m2] (m5) {KPIs \& audit trail};
+  \node[mod,below=0.15cm of m3] (m6) {Assistant (EN/FR/AR)};
+  % backend
+  \node[layer,right=1.15cm of app,text width=2.9cm,minimum height=2.6cm] (be) {\textbf{Cloud back end}\\[2pt] Firebase Authentication\\ Firestore database (real-time sync)\\ security rules per role\\ HTTPS hosting};
+  \draw[flow,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (cli) -- node[above,font=\tiny]{scan / form} (app);
+  \draw[flow,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (app) -- node[above,font=\tiny]{sync} (be);
+  \node[box,dashed,below=0.3cm of be,text width=2.9cm] (qad) {QAD (ERP): optional\\ link in a next phase};
+  \draw[flow,dashed] (be) -- (qad);
+\end{tikzpicture}
+\caption{System architecture of the PoC.}
+\label{fig:archi}
+\end{figure}
+The business rules are pure functions shared by the interface and the automated tests. Every change is written to
+Firestore with an optimistic revision number, so all users see the same state in real time; the security rules
+re-check on the server what matters most (only QC inspectors decide, events are append-only, a storekeeper cannot
+clear their own count, only a supervisor adjusts stock). The app works on any device through a single HTTPS link
+and can be installed from the browser; QR labels encode the URL of the lot record.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+\textbf{Entity} & \textbf{Key attributes (relations)}\\
+\midrule
+Product & id, name, category (raw material / packaging / finished), unit, minimum stock, shelf life, unit cost, 12-month picks\\
+Lot & id (QR), product, supplier, dates (received, manufactured, expiry), quantity, shelf + position, QC status, stock status, parent lot\\
+Location & zone, row, shelf, position; accepted categories and QC states; ABC class of the zone\\
+Event (audit) & id, time, type, operator, lot, from $\rightarrow$ to, quantity, before/after value, reason (append-only)\\
+Cycle count & lot, location, operator, system vs.\ physical qty, status (match, discrepancy, cleared, adjusted), trigger, root cause\\
+Alert / Task & rule key, type, severity, status; tasks notify a role (QC required, put away, ready to ship)\\
+User / Settings & operator code and role; expiry thresholds, QC delay, locations per day, max.\ days between checks\\
+\bottomrule
+\end{tabularx}
+\caption{Data model (one Firestore collection per entity).}
+\label{tab:model}
+\end{table}
+
+\subsection{Intelligent Functions: Put-away Recommendation, Alerts and KPIs}
+\textbf{Put-away recommendation.} After the QC decision the application proposes the first free position that
+satisfies the hard rules, searched in a zone order given by the lot: pending $\rightarrow$ QCQ; rejected or expired
+$\rightarrow$ RET; raw materials and packaging $\rightarrow$ RM; finished products $\rightarrow$ the zone of their ABC
+class, then the next classes as overflow (A: FGA, FGB, FGC; C: FGC, FGB, FGA). A position is free only if no other
+lot occupies it (one lot per position). Picking follows FIFO: eligible lots are sorted by receiving date (then
+expiry) and the requested quantity is allocated oldest first; choosing a newer lot requires a justification and
+raises a FIFO alert. The QC gate refuses any pick or dispatch of a pending, rejected, expired or unlocated lot
+(B1).
+
+\textbf{Rule-based alerts.} Rules are re-evaluated after every change: \emph{expired} (critical), \emph{expiring}
+within 7 days (critical) or 30 days (warning), \emph{pending QC} beyond the allowed delay, \emph{rejected lot
+outside the returns zone}, \emph{missing location}, \emph{low stock} below the minimum, \emph{FIFO override} and
+\emph{stock discrepancy}. An alert closes automatically when its condition disappears (B3, B4).
+
+\textbf{Risk-based cycle counting.} Instead of a full inventory twice a year, each occupied location receives a
+daily risk score $R\in[0,1]$:
+\begin{equation}
+R = 0.25\,M + 0.25\,D + 0.20\,E + 0.15\,V + 0.15\,A
+\label{eq:risk}
+\end{equation}
+with $M=\min(n_{30}/10,1)$ the movements of the last 30 days; $D$ the share of record errors in the last
+3 counts; $E=1$, $0.6$ or $0.3$ if the lot expires within 30, 60 or 90 days (else 0); $V$ the stock value
+(quantity $\times$ unit cost) divided by the highest value (0.5 if unknown); $A=\min(d/180,1)$ with $d$ the days since
+the last check. The daily plan (10 locations by default) lists \emph{mandatory} locations first -- a difference to
+recount, a location not verified for 180 days, a lot expiring within 30 days -- then the highest scores and one
+deterministic random check that validates the targeting, sorted in walking order. Counts are \emph{blind} (the
+system quantity is hidden). A difference must be recounted by another operator: a match clears it as a counting
+error; a confirmed difference can only be adjusted by a supervisor, who selects a root cause (missed scan, wrong
+location, damage, \dots). The formula is transparent (each factor is shown to the operator) and its weights can be
+calibrated with real discrepancy data. Table~\ref{tab:plan} shows the plan generated for the PoC data on
+1~December~2026: 35 occupied locations were scored and 10 selected.
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}rllll c rllll@{}}
+\toprule
+\# & \textbf{Location} & \textbf{Lot} & \textbf{Why} & $R$ & & \# & \textbf{Location} & \textbf{Lot} & \textbf{Why} & $R$\\
+\cmidrule(r){1-5}\cmidrule(l){7-11}
+1 & RM-Z01-S02-P1 & LOT-015 & risk score & 0.26 & & 6 & RM-Z03-S01-P1 & LOT-010 & risk score & 0.16\\
+2 & RM-Z02-S02-P1 & LOT-006 & expires in 5 d & 0.27 & & 7 & RM-Z03-S02-P1 & LOT-011 & expiring & 0.25\\
+3 & RM-Z02-S02-P2 & LOT-007 & risk score & 0.24 & & 8 & RM-Z03-S04-P1 & LOT-013 & recount & 0.13\\
+4 & RM-Z02-S03-P1 & LOT-008 & risk score & 0.31 & & 9 & FGB-Z01-S03-P1 & LOT-024 & overdue ($>$180 d) & 0.36\\
+5 & RM-Z02-S03-P2 & LOT-009 & risk score & 0.15 & & 10 & FGC-Z01-S01-P1 & LOT-034 & random check & 0.06\\
+\bottomrule
+\end{tabular}
+\caption{Daily count plan computed by Equation~\eqref{eq:risk}: 4 mandatory locations, 5 by score, 1 random, in walking order.}
+\label{tab:plan}
+\end{table}
+
+\textbf{Assistant and KPIs.} An assistant in every dashboard answers questions in English, French or Arabic
+(``where is LOT-006?'', ``what is waiting for QC?'', ``how do I adjust stock?'') from the live data and the user
+guide, without changing any data; it runs locally at no cost, and an optional language-model mode can be enabled
+on the server. The supervisor dashboard computes, for 30/90/365 days: record accuracy, share of locations verified
+within 180 days, hit rate of risk-based vs.\ random counts, root-cause Pareto, QC lead time, QC compliance of exits,
+FIFO adherence, expired and expiring stock value, and operator activity.
+
+% =====================================================================
+\section{Proof of Concept \& Validation}
+% =====================================================================
+\subsection{PoC Description (Application Screenshots)}
+The PoC is deployed and reachable from any device through a single HTTPS link, with one account per role. It is
+loaded with a realistic data set: 20 products, 40 lots and sub-lots, 82 positions, 135 audit events and 45 days of
+cycle counts, including deliberate errors (expired lots, a lot without location, a pending recount) so that every
+rule can be demonstrated. Figure~\ref{fig:poc} shows the main screens.
+\begin{figure}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\centering
+  \includegraphics[width=\linewidth]{figures/map.png}
+  \caption{Digital map: 7 zones, ABC slotting, QC colours (striped = pending QC, the digital white tape).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\centering
+  \includegraphics[width=\linewidth]{figures/lot-blocked.png}
+  \caption{Lot record opened by its QR code: full history; the QC gate blocks the expired lot.}
+\end{subfigure}\\[4pt]
+\begin{subfigure}[t]{0.58\textwidth}\centering
+  \includegraphics[width=\linewidth]{figures/kpis.png}
+  \caption{Supervisor KPIs: record accuracy, 180-day coverage, hit rate, QC and FIFO indicators.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.19\textwidth}\centering
+  \includegraphics[width=0.85\linewidth]{figures/phone-count.png}
+  \caption{Daily count plan on a phone (dark mode).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.19\textwidth}\centering
+  \includegraphics[width=0.85\linewidth]{figures/phone-qc.png}
+  \caption{QC inspector's queue on a phone.}
+\end{subfigure}
+\caption{Screens of the LOGISPARK proof of concept (live application).}
+\label{fig:poc}
+\end{figure}
+
+\subsection{Test Scenarios and Validation Results}
+Each scenario was executed in the deployed application with the role accounts; the same checks run automatically
+(53 unit tests of the rules, 15 attacks on the database security rules, 34 end-to-end browser checks). All passed.
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lL{5.4cm}Yc@{}}
+\toprule
+\textbf{ID} & \textbf{Scenario (bottleneck)} & \textbf{Expected / observed result} & \textbf{Result}\\
+\midrule
+T1 & Receive a lot (B4) & created \emph{pending QC} in QCQ, QR label printable, audit event & Pass\\
+T2 & Dispatch a lot awaiting QC (B1) & exit \textbf{blocked} with reason and recorded; allowed after approval & Pass\\
+T3 & QC decision by a storekeeper (B1) & refused by the interface and by the server security rules & Pass\\
+T4 & Raw material into a finished-goods zone (B2) & refused (zone rule); free RM location proposed & Pass\\
+T5 & Pick a newer lot than the oldest eligible one & FIFO warning, justification required, alert raised & Pass\\
+T6 & Search a product / scan its QR code (B2) & zone, shelf and position highlighted on the map & Pass\\
+T7 & Lots expired or expiring (B3) & 2/2 expired lots flagged; $\le$ 30 days put on the count plan & Pass\\
+T8 & Daily count plan & 10 locations: 4 mandatory, 5 by score, 1 random & Pass\\
+T9 & Recount a difference with the same account & refused; another operator must recount & Pass\\
+T10 & Confirmed difference & supervisor only, root cause mandatory, before/after logged & Pass\\
+T11 & Two users at the same time & changes visible on every device in real time & Pass\\
+\bottomrule
+\end{tabularx}
+\caption{Test scenarios and validation results.}
+\label{tab:tests}
+\end{table}
+
+% =====================================================================
+\section{Impact Assessment \& Conclusion}
+% =====================================================================
+\subsection{KPI Before/After, with Technical, Economic and Environmental Impact}
+Table~\ref{tab:impact} compares the baseline with the values computed by the application on the PoC data set
+(90-day period). They demonstrate that each KPI is now \emph{measured}; target values must be confirmed on site.
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.75cm}L{3.1cm}YL{2.3cm}@{}}
+\toprule
+\textbf{KPI} & \textbf{Before (Table~\ref{tab:baseline})} & \textbf{After -- measured in the PoC} & \textbf{Target on site}\\
+\midrule
+Product search time & $\approx$ 30 min (estimate) & position shown on the map by one search or QR scan & $<$ 1 min\\
+Physical inventory & full count twice a year & 10 locations/day ($\approx$ 20 min); 97\,\% of locations verified within 180 days & 100\,\% within 180 days\\
+Movement documentation & 4 types of paper slips & 0 slips; 79 movements recorded digitally & 0 slips\\
+Stock traceability & partially manual & 97.5\,\% of lots with a complete history (1 outdoor lot without location, flagged) & 100\,\%\\
+Stock record accuracy & not quantified & now measured: 73\,\% on 15 counted locations (data set seeded with errors) & $\ge$ 95\,\%\\
+QC compliance & white tape only & 100\,\% of exits (6/6) with a prior QC approval; median QC lead time 5 h & 100\,\%; $\le$ 48 h\\
+Expiry monitoring & found at the inventory & 100\,\% of expired lots flagged; 2\,594 TND expired and 2\,940 TND expiring stock visible & no expired stock\\
+FIFO adherence & not measured & 83\,\% (1 justified override in 6 exits) & $\ge$ 95\,\%\\
+Count targeting (hit rate) & not applicable & errors found in 33\,\% of risk-based counts (4/12) vs.\ 0\,\% of random checks (0/2, sample too small) & risk-based $>$ random\\
+\bottomrule
+\end{tabularx}
+\caption{KPIs before and after LOGISPARK (PoC values computed by the application on the demonstration data).}
+\label{tab:impact}
+\end{table}
+\begin{itemize}
+  \item \textbf{Technical:} one digital record per lot, QC gate before storage and exit, rule-based placement with
+        ABC slotting, alerts and a continuous count, with only smartphones and QR labels.
+  \item \textbf{Economic:} no specific hardware; less search time, fewer losses from expired stock (estimated at
+        $\approx$ 13\,k~TND/year in Phase~1, to be confirmed with Derbigum's data) and no full counts that stop
+        the warehouse; the daily plan costs about 20 minutes of one operator.
+  \item \textbf{Environmental:} no paper slips, fewer expired chemical products sent to waste and shorter
+        handling paths for fast movers.
+\end{itemize}
+
+\subsection{Limitations and Conclusion}
+\begin{itemize}
+  \item The baseline is partly estimated; the PoC values come from a demonstration data set and must be measured on site.
+  \item The benefit depends on operators scanning at every step; the app knows only the last scanned location.
+  \item The weights of the risk score need calibration with real discrepancy data (the hit-rate KPI supports this).
+  \item The link with QAD is optional and not part of the first version; capacity is modelled in pallet positions.
+\end{itemize}
+LOGISPARK answers bottlenecks B1--B4 with a low-cost QR-code application (4.45/5 in the comparison). It makes the
+QC status visible and enforced, guides ABC storage and turns the twice-yearly full inventory into a continuous,
+risk-based one, with every indicator now measured.
+
+% =====================================================================
+\begingroup
+\footnotesize
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{dehoratius} N.~DeHoratius and A.~Raman, ``Inventory record inaccuracy: An empirical analysis,''
+  \emph{Manage. Sci.}, vol.~54, no.~4, pp.~627--641, 2008.
+\bibitem{hardgrave} B.~C.~Hardgrave, J.~A.~Aloysius, and S.~Goyal, ``RFID-enabled visibility and retail inventory
+  record inaccuracy: Experiments in the field,'' \emph{Prod. Oper. Manag.}, vol.~22, no.~4, pp.~843--856, 2013.
+\bibitem{goyal} S.~Goyal, B.~C.~Hardgrave, J.~A.~Aloysius, and N.~DeHoratius, ``The effectiveness of RFID in
+  backroom and sales floor inventory management,'' \emph{Int. J. Logist. Manag.}, vol.~27, no.~3, pp.~795--815, 2016.
+\bibitem{iot} Y.~Mashayekhy, A.~Babaei, X.-M.~Yuan, and A.~Xue, ``Impact of Internet of Things (IoT) on inventory
+  management: A literature survey,'' \emph{Logistics}, vol.~6, no.~2, p.~33, 2022.
+\bibitem{iso9001} \emph{Quality Management Systems -- Requirements}, ISO~9001:2015, 2015.
+\bibitem{iso18004} \emph{Information Technology -- Automatic Identification and Data Capture Techniques -- QR Code Bar
+  Code Symbology Specification}, ISO/IEC~18004:2024, 2024.
+\bibitem{gs13pl} GS1, ``Logistics Service Provider,'' GS1 -- 3PL definition.
+\end{thebibliography}
+\endgroup
+
+\end{document}

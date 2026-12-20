@@ -1,7 +1,16 @@
 node_modules
 dist
 *.local
+# Initial account passwords written by `npm run seed:firebase`
+*.local.json
 .DS_Store
 .vite
 node_modules/.tmp
 .preview
+
+# Firebase emulator logs
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*-debug.log
+.vercel

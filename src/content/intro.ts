@@ -1,4 +1,4 @@
-/** Opening sequence shown before the simulation: site photos, the problem, and the ERP location list. */
+/** Opening sequence: site photos, the problem, and the ERP location list. */
 import type { AppLocale } from '@/i18n'
 
 type Text = Record<AppLocale, string>
@@ -25,7 +25,7 @@ export const ERP_LOCATIONS: ErpLocation[] = [
 ]
 
 /**
- * Simulated mapping used by the prototype: which ERP location a demo lot would be booked under,
+ * Mapping used by the app: which ERP location a demo lot would be booked under,
  * from its warehouse zone and QC status. This is an illustration, not an extract from QAD.
  */
 export function erpLocationFor(zone: string, qc: string): string {
@@ -68,7 +68,7 @@ export const INTRO_PHOTOS: { id: string; src: string; tag: Text; line: Text }[] 
 ]
 
 export const INTRO_UI: Record<string, Text> = {
-  boot: { en: 'Initialising the Smart Warehouse simulation', fr: 'Initialisation de la simulation Smart Warehouse', ar: 'تهيئة محاكاة Smart Warehouse' },
+  boot: { en: 'Opening LOGISPARK', fr: 'Ouverture de LOGISPARK', ar: 'فتح LOGISPARK' },
   bootSub: { en: 'From paper-based operations to intelligent traceability', fr: "Des opérations papier à la traçabilité intelligente", ar: 'من العمليات الورقية إلى التتبّع الذكي' },
   photosTitle: { en: 'Step 1 · What we saw on site', fr: "Étape 1 · Ce que nous avons vu sur site", ar: 'الخطوة 1 · ما رأيناه في الموقع' },
   erpTitle: { en: 'Step 2 · What the ERP knows', fr: "Étape 2 · Ce que l'ERP connaît", ar: 'الخطوة 2 · ما يعرفه نظام ERP' },
@@ -91,14 +91,14 @@ export const INTRO_UI: Record<string, Text> = {
     fr: "L'ERP dit quelle zone. Il ne dit pas quel lot est sur quelle étagère, maintenant.",
     ar: 'النظام يحدد المنطقة. لكنه لا يحدد أي دفعة على أي رف الآن.',
   },
-  launchTitle: { en: 'Step 3 · The Smart Warehouse layer', fr: 'Étape 3 · La couche Smart Warehouse', ar: 'الخطوة 3 · طبقة Smart Warehouse' },
+  launchTitle: { en: 'Step 3 · The LOGISPARK layer', fr: 'Étape 3 · La couche LOGISPARK', ar: 'الخطوة 3 · طبقة LOGISPARK' },
   launchSub: { en: 'QR lots · live locations · QC gate · FIFO · audit trail', fr: 'Lots QR · emplacements en direct · verrou CQ · FIFO · audit', ar: 'دفعات QR · مواقع مباشرة · بوابة جودة · FIFO · تدقيق' },
-  launching: { en: 'Launching simulation…', fr: 'Lancement de la simulation…', ar: 'جارٍ تشغيل المحاكاة…' },
+  launching: { en: 'Loading…', fr: 'Chargement…', ar: 'جارٍ التحميل…' },
   skip: { en: 'Skip', fr: 'Passer', ar: 'تخطي' },
   enter: { en: 'Enter now', fr: 'Entrer maintenant', ar: 'ادخل الآن' },
   note: {
-    en: 'Observations and reported issues from our industrial visit. Prototype only, not connected to QAD.',
-    fr: "Observations et problèmes rapportés lors de notre visite. Prototype, non connecté à QAD.",
-    ar: 'ملاحظات ومشاكل مُبلَّغ عنها من زيارتنا الصناعية. نموذج أولي غير متصل بـ QAD.',
+    en: 'Observations and reported issues from our industrial visit.',
+    fr: 'Observations et problèmes rapportés lors de notre visite.',
+    ar: 'ملاحظات ومشاكل مُبلَّغ عنها من زيارتنا الصناعية.',
   },
 }

@@ -143,9 +143,9 @@ export const TO_BE: Stage[] = [
   {
     id: 'moRef', artifact: 'MO',
     text: {
-      en: { title: 'GPAO / manufacturing order reference', what: 'The picking request carries the manufacturing order number issued by the GPAO.', info: 'MO reference stored on picked lots and events.', role: 'Production planner', risk: 'Boundary: GPAO and QAD remain the systems of record; the prototype only references them.', digital: 'Lot-to-order link without paper.' },
-      fr: { title: "Référence GPAO / ordre de fabrication", what: "La demande de prélèvement porte le numéro d'ordre de fabrication émis par la GPAO.", info: 'Référence OF enregistrée sur les lots prélevés et les événements.', role: 'Planificateur de production', risk: "Limite : la GPAO et QAD restent les systèmes de référence ; le prototype ne fait que les référencer.", digital: 'Lien lot-ordre sans papier.' },
-      ar: { title: 'مرجع GPAO / أمر التصنيع', what: 'يحمل طلب السحب رقم أمر التصنيع الصادر عن GPAO.', info: 'مرجع الأمر مُسجَّل على الدفعات المسحوبة والأحداث.', role: 'مخطط الإنتاج', risk: 'حدود: يبقى GPAO وQAD نظامَي المرجع؛ النموذج الأولي يشير إليهما فقط.', digital: 'ربط الدفعة بالأمر دون ورق.' },
+      en: { title: 'GPAO / manufacturing order reference', what: 'The picking request carries the manufacturing order number issued by the GPAO.', info: 'MO reference stored on picked lots and events.', role: 'Production planner', risk: 'The MO number links every pick to its GPAO order.', digital: 'Lot-to-order link without paper.' },
+      fr: { title: "Référence GPAO / ordre de fabrication", what: "La demande de prélèvement porte le numéro d'ordre de fabrication émis par la GPAO.", info: 'Référence OF enregistrée sur les lots prélevés et les événements.', role: 'Planificateur de production', risk: "Le numéro d'OF relie chaque prélèvement à son ordre GPAO.", digital: 'Lien lot-ordre sans papier.' },
+      ar: { title: 'مرجع GPAO / أمر التصنيع', what: 'يحمل طلب السحب رقم أمر التصنيع الصادر عن GPAO.', info: 'مرجع الأمر مُسجَّل على الدفعات المسحوبة والأحداث.', role: 'مخطط الإنتاج', risk: 'رقم أمر التصنيع يربط كل سحب بأمره في GPAO.', digital: 'ربط الدفعة بالأمر دون ورق.' },
     },
   },
   {

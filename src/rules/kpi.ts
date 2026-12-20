@@ -1,6 +1,6 @@
 /**
- * KPI calculations from the simulation state.
- * These are SIMULATION values produced by the prototype — never company measurements.
+ * KPI calculations from the warehouse state.
+ * Period-based supervisor indicators live in performance.ts.
  */
 import type { Alert, CycleCount, EventType, KpiValues, Lot, WarehouseEvent } from '@/models/types'
 import { TOTAL_POSITIONS } from '@/data/layout'
@@ -81,9 +81,11 @@ export function computeKpis(
   locateTimesMs: number[],
   today: string,
 ): KpiValues {
-  const countable = counts.filter((c) => c.status !== 'ADJUSTED' || c.diff !== 0)
-  const matches = counts.filter((c) => c.status === 'MATCH').length
-  const inventoryAccuracy = countable.length ? (matches / countable.length) * 100 : null
+  // Record accuracy: a recount verifies an earlier count and is not counted twice; a difference cleared by the
+  // recount was a counting error, so the record was right.
+  const countable = counts.filter((c) => c.trigger !== 'RECOUNT')
+  const right = countable.filter((c) => c.status === 'MATCH' || c.status === 'CLEARED').length
+  const inventoryAccuracy = countable.length ? (right / countable.length) * 100 : null
 
   const expired = lots.filter((l) => isOnHand(l) && isExpired(l, today))
   const flagged = expired.filter((l) => alerts.some((a) => a.type === 'EXPIRED' && a.lotId === l.id))
