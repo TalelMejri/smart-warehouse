@@ -1,7 +1,9 @@
-# Smart Warehouse — Complete test & demo script
+# LOGISPARK — Complete test & demo script
 
 **For:** the person who validates the app and presents it to Derbigum Africa (CEO, supply-chain manager, IT).
 Follow it top to bottom once as a **test** (tick ✅ / ❌ in the last column), then use the same scenes as the **demo**: each scene says what to click, what must happen, and one sentence to say.
+
+**Short on time?** The 2-minute demo and the 5-minute quick test are in [DEMO_2MIN.md](DEMO_2MIN.md).
 
 Contents
 - [Part A — Set up (once)](#part-a--set-up-once)
@@ -56,7 +58,8 @@ npx firebase login          # once per computer (already done on the development
 npm run deploy              # builds and publishes the app + the security rules
 ```
 Then reopen the app (or tap **Update** in the installed app). Sign-in works there without any extra setting (the domain belongs to the Firebase project).
-Optional — Vercel instead (only needed for the paid AI mode): import the repository on vercel.com, add the domain in Firebase → Authentication → Authorized domains, set `ANTHROPIC_API_KEY`.
+Second link, same data and accounts: **https://smart-warehouse-liart.vercel.app** (Vercel). Publish a new version there with `npm run deploy:vercel` (`npx vercel login` once per computer — already done on the development PC).
+To use the paid AI mode on the Vercel link: Vercel → project `smart-warehouse` → Settings → Environment Variables → add `ANTHROPIC_API_KEY` (Production) → `npm run deploy:vercel`. The assistant badge then shows **AI**.
 
 ### A4. Automatic checks (developer, optional)
 ```bash
@@ -230,7 +233,7 @@ Each scene: **Who** signs in · **Steps** · **You must see** · **Say**.
 
 ### Scene 16 — Phone: install and use (3 min)
 - **Steps:**
-  1. Android/Chrome: open the Vercel URL → after a few seconds **"Install Smart Warehouse"** → Install (or Account menu → Install the app). iPhone/Safari: Account menu → Install the app → follow Share → Add to Home Screen.
+  1. Android/Chrome: open the Vercel URL → after a few seconds **"Install LOGISPARK"** → Install (or Account menu → Install the app). iPhone/Safari: Account menu → Install the app → follow Share → Add to Home Screen.
   2. Open the app from the **hippo icon**: full screen, navy status bar.
   3. Menu (☰) → navigation drawer; account menu → language and theme.
   4. Count plan as **cards**; tap one → the count form scrolls into view.

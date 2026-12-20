@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Smart Warehouse — Firestore security rules.
+// LOGISPARK — Firestore security rules.
 // Every read and write requires a signed-in, ACTIVE employee whose role is stored in users/{uid}.
 // Roles: SUPERVISOR, STOREKEEPER, QC_INSPECTOR, PRODUCTION, SHIPPING.
 service cloud.firestore {

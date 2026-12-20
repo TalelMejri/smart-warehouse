@@ -3,7 +3,7 @@ import { useNavigation } from 'react-router'
 import { cn } from '@/lib/utils'
 
 /**
- * Brand loading screen (hippo + scan line + progress bar). Same look and CSS classes (".swl…", defined in
+ * Brand loading screen (LOGISPARK mark + scan line + progress bar). Same look and CSS classes (".swl…", defined in
  * index.html) as the HTML preloader shown before JavaScript, so React takes over without a visible change.
  * `inline` = inside the application shell (data loading) instead of full screen.
  */
@@ -12,12 +12,12 @@ export function BrandLoader({ text, inline }: { text?: string; inline?: boolean 
     <div className={cn('swl', inline && 'swl-inline')} role="status" aria-live="polite" aria-busy="true">
       <div className="swl-card">
         <div className="swl-mark">
-          <img src="brand-hippo-sm.png" alt="" />
+          <img src="logispark-mark.svg" alt="" />
           <span className="swl-scan" />
         </div>
         {!inline && (
           <>
-            <div className="swl-name">Smart Warehouse</div>
+            <div className="swl-name">LOGISPARK</div>
             <div className="swl-brand">DERBIGUM AFRICA</div>
           </>
         )}

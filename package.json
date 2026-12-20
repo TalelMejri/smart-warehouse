@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Smart Warehouse — from paper-based operations to intelligent traceability. Industrial technical challenge.",
+  "description": "LOGISPARK — from paper-based operations to intelligent traceability. Industrial technical challenge.",
   "scripts": {
     "dev": "vite",
     "dev:emulator": "vite --mode emulator",
@@ -17,6 +17,7 @@
     "deploy:rules": "firebase deploy --only firestore:rules --project test-8f6d7",
     "build:hosting": "tsc -b && vite build --mode hosting",
     "deploy": "npm run build:hosting && firebase deploy --only hosting,firestore:rules --project test-8f6d7",
+    "deploy:vercel": "npx vercel deploy --prod --yes",
     "seed:firebase": "vite-node scripts/seed-firebase.ts --",
     "seed:emulator": "vite-node scripts/seed-firebase.ts -- --emulator",
     "assistant:check": "vite-node scripts/check-assistant.ts",

@@ -1,4 +1,4 @@
-# Smart Warehouse — User guide
+# LOGISPARK — User guide
 
 **For:** the warehouse team of Derbigum Africa (storekeepers, QC inspectors, production, shipping, supervisors).
 The same guide is inside the app (**Help & guide**, in English, French and Arabic), and the **assistant** answers from it.
@@ -7,7 +7,7 @@ The same guide is inside the app (**Help & guide**, in English, French and Arabi
 
 ## 1. In one minute
 
-Smart Warehouse replaces paper slips with **one digital record per lot**. Every lot has a QR label and a fixed location. The system checks the rules for you:
+LOGISPARK replaces paper slips with **one digital record per lot**. Every lot has a QR label and a fixed location. The system checks the rules for you:
 
 - A lot **waiting for QC, rejected or expired cannot be picked or shipped** (the white tape becomes a rule).
 - Picking follows **FIFO** (oldest lot first); taking another lot needs a reason.

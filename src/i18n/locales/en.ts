@@ -333,7 +333,7 @@ export default {
   },
   notFound: { title: 'This page does not exist.', text: 'Use the navigation or go back to the overview.' },
   auth: {
-    title: 'Sign in', subtitle: 'Smart Warehouse — Derbigum Africa', email: 'Work email', password: 'Password', signIn: 'Sign in', signingIn: 'Signing in…',
+    title: 'Sign in', subtitle: 'Stock traceability for Derbigum Africa', email: 'Work email', password: 'Password', signIn: 'Sign in', signingIn: 'Signing in…',
     signOut: 'Sign out', changePassword: 'Change password', currentPassword: 'Current password', newPassword: 'New password', confirmPassword: 'Confirm new password',
     passwordChanged: 'Password changed.',
     setupTitle: 'First-time setup', setupText: 'No account exists yet. Create the supervisor account: it manages employees and their roles.',
@@ -397,12 +397,12 @@ export default {
   },
   theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark', switchTo: 'switch to {mode}' },
   pwa: {
-    title: 'Install Smart Warehouse', text: 'Open it from your home screen like an app, full screen, even with a weak network.', install: 'Install the app', later: 'Later',
+    title: 'Install LOGISPARK', text: 'Open it from your home screen like an app, full screen, even with a weak network.', install: 'Install the app', later: 'Later',
     iosTitle: 'Install on iPhone / iPad', ios1: 'In Safari, tap the Share button (square with an arrow).', ios2: 'Choose “Add to Home Screen”.', ios3: 'Tap “Add”. The app icon appears on your home screen.',
     updateReady: 'A new version of the app is available.', reload: 'Update',
   },
   help: {
-    title: 'Help & user guide', subtitle: 'How to do your work in Smart Warehouse — guide for: {role}.', ask: 'Ask the assistant', show: 'Show:', myRole: 'My role', allRoles: 'All roles',
+    title: 'Help & user guide', subtitle: 'How to do your work in LOGISPARK — guide for: {role}.', ask: 'Ask the assistant', show: 'Show:', myRole: 'My role', allRoles: 'All roles',
     open: 'Open', forRoles: 'For', contents: 'Contents', glossary: 'Glossary', faq: 'Frequent questions',
   },
   assistant: {

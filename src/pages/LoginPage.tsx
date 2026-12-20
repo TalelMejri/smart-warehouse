@@ -97,8 +97,9 @@ export default function LoginPage() {
       <main className="flex flex-1 items-center justify-center px-4 pb-16">
         <div className="reveal w-full max-w-[420px]">
           <div className="mb-7 flex flex-col items-center text-center">
-            <img src="brand-hippo-sm.png" alt="Derbigum Africa" className="h-14 w-auto" />
-            <div className="mt-2 font-display text-[13px] font-semibold tracking-[0.14em] text-[#fc671a]">DERBIGUM AFRICA · SMART WAREHOUSE</div>
+            <img src="logispark-mark.svg" alt="" className="size-20" />
+            <div className="mt-2 font-display text-[22px] font-bold tracking-[0.08em]">LOGISPARK</div>
+            <div className="font-display text-[12px] font-semibold tracking-[0.16em] text-[#fc671a]">DERBIGUM AFRICA</div>
             <h1 className="mt-5 text-[26px] font-semibold tracking-tight">{mode === 'setup' ? t('auth.setupTitle') : t('auth.title')}</h1>
             <p className="l-muted mt-1 text-[14px]">{t('auth.subtitle')}</p>
           </div>

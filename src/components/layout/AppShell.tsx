@@ -92,11 +92,11 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
         aria-label={t('nav.main')}
       >
         <div className="flex items-center gap-3 px-5 pt-5 pb-4">
-          <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-md bg-white/[0.06] p-1">
-            <img src="brand-hippo-sm.png" alt="" className="h-auto w-full" />
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] p-1">
+            <img src="logispark-mark.svg" alt="" className="h-auto w-full" />
           </span>
           <div className="min-w-0">
-            <div className="font-display text-[15px] leading-5 font-semibold">Smart Warehouse</div>
+            <div className="font-display text-[16px] leading-5 font-bold tracking-[0.06em]">LOGISPARK</div>
             <div className="text-[12px] font-medium tracking-wide text-brand">DERBIGUM AFRICA</div>
           </div>
           <button className="ms-auto rounded-sm p-1 text-white/80 hover:bg-white/10 lg:hidden" aria-label={t('common.close')} onClick={() => setNavOpen(false)}>

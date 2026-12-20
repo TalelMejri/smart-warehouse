@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* shadcn/ui semantic tokens, mapped onto the Smart Warehouse brand palette. */
+/* shadcn/ui semantic tokens, mapped onto the LOGISPARK brand palette. */
 @theme inline {
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);

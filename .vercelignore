@@ -1,0 +1,13 @@
+# Never upload secrets or local artefacts to Vercel
+firebase-accounts*.json
+*.local
+*.local.json
+.env.local
+.env.*.local
+*-debug.log
+node_modules
+dist
+.firebase
+.vscode
+e2e
+firestore-tests

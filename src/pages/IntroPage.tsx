@@ -67,7 +67,7 @@ export default function IntroPage() {
       {/* controls */}
       <div className="fixed inset-x-0 top-3 z-30 flex items-center gap-3 px-4 sm:px-6">
         <img src={VISIT_LOGO} alt="Derbigum Africa" className="size-9 rounded-sm bg-white p-0.5" />
-        <span className="text-[13px] font-semibold tracking-wide">SMART WAREHOUSE</span>
+        <span className="text-[13px] font-semibold tracking-wide">LOGISPARK</span>
         <Button size="sm" className="ms-auto border-white/30 bg-transparent text-white hover:bg-white/10" onClick={enter}>
           {ui('skip')}
           <ArrowRight className="size-4 rtl:rotate-180" />

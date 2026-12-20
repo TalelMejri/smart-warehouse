@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Smart Warehouse — Derbigum Africa",
-  "short_name": "Smart Warehouse",
+  "name": "LOGISPARK — Derbigum Africa",
+  "short_name": "LOGISPARK",
   "description": "Stock traceability for Derbigum Africa: QR scan, warehouse map, QC gate, FIFO, daily count plan and alerts.",
   "lang": "fr",
   "dir": "auto",

@@ -1,4 +1,4 @@
-# SMART WAREHOUSE
+# LOGISPARK
 ### From Paper-Based Operations to Intelligent Traceability
 **Derbigum Africa · Industrial Technical Challenge**
 
@@ -181,7 +181,12 @@ npm run deploy   # = build (mode "hosting": free assistant, QR labels → the li
 ```
 `firebase.json` sets the cache headers (index, service worker and manifest never cached; hashed assets cached for a year), so every deployment reaches the users at once; the installed app shows **Update**.
 
-Alternative — Vercel (needed only for the paid AI mode, which uses the `api/` function): import the repository, framework Vite, build `npm run build`, output `dist`. Add the deployed domain in **Firebase console → Authentication → Settings → Authorized domains**. Optional: `VITE_PUBLIC_URL` so printed QR codes point to the public URL.
+**Second live copy: https://smart-warehouse-liart.vercel.app** (Vercel, same Firebase data and accounts). It also hosts the AI assistant's server function (`api/assistant.ts`). Publish a new version with:
+```bash
+npm run deploy:vercel   # = npx vercel deploy --prod --yes (Vercel builds with `npm run build`, output dist — see vercel.json)
+```
+Already set up: Vercel project `smart-warehouse`, environment variable `VITE_PUBLIC_URL=https://smart-warehouse-liart.vercel.app/` (QR labels), and the domain added in **Firebase console → Authentication → Settings → Authorized domains** (any new domain must be added there or sign-in fails).
+To switch on the paid AI mode there: Vercel → project → Settings → Environment Variables → add `ANTHROPIC_API_KEY` (Production), then `npm run deploy:vercel`. Without the key the function answers `not_configured` and the app stays in free mode.
 
 ## 6. QR codes
 

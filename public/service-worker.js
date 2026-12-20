@@ -1,5 +1,5 @@
 /*
- * Smart Warehouse service worker — makes the app installable and lets it open without network.
+ * LOGISPARK service worker — makes the app installable and lets it open without network.
  *  - Pages (navigation): network first, so a new deployment is always picked up; offline → cached shell.
  *  - Built assets (/assets/*, hashed file names): cache first (they never change).
  *  - Icons, fonts, manifest: stale-while-revalidate.
@@ -8,7 +8,7 @@
  * Caches of older workers are deleted; pages still served by the very first worker (which cached index.html
  * cache-first) are reloaded once so nobody stays stuck on an old copy.
  */
-const VERSION = 'sw-v4'
+const VERSION = 'sw-v5'
 const SHELL = `${VERSION}-shell`
 const ASSETS = `${VERSION}-assets`
 const scope = self.registration.scope

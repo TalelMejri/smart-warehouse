@@ -43,10 +43,10 @@ export default function LandingPage() {
       {/* ===== header ===== */}
       <header className="relative z-20">
         <div className="mx-auto flex h-16 max-w-[1240px] items-center gap-2 px-4 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="Smart Warehouse — Derbigum Africa">
-            <img src="brand-hippo-sm.png" alt="" className="h-9 w-auto" />
+          <Link to="/" className="flex items-center gap-2.5" aria-label="LOGISPARK — Derbigum Africa">
+            <img src="logispark-mark.svg" alt="" className="size-10" />
             <span className="flex flex-col leading-tight max-[460px]:hidden">
-              <span className="l-fg font-display text-[15px] font-semibold">Smart Warehouse</span>
+              <span className="l-fg font-display text-[16px] font-bold tracking-[0.06em]">LOGISPARK</span>
               <span className="text-[11px] font-semibold tracking-[0.14em] text-[#e8590c] dark:text-[#fc671a]">DERBIGUM AFRICA</span>
             </span>
           </Link>
@@ -130,7 +130,7 @@ export default function LandingPage() {
               </article>
             ))}
           </div>
-          <p className="l-faint mt-10 text-center text-[12px]">© {new Date().getFullYear()} Derbigum Africa · Smart Warehouse</p>
+          <p className="l-faint mt-10 text-center text-[12px]">© {new Date().getFullYear()} Derbigum Africa · LOGISPARK</p>
         </section>
       </main>
       {dialog}

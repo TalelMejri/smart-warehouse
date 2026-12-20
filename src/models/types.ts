@@ -1,5 +1,5 @@
 /**
- * Domain model of the Smart Warehouse prototype.
+ * Domain model of the LOGISPARK prototype.
  * Every page reads from and writes to one centralized state built from these types.
  */
 

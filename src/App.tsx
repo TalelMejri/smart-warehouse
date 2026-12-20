@@ -36,7 +36,7 @@ export default function App() {
   useEffect(() => hidePreloader(), [])
 
   useEffect(() => {
-    document.title = title ? `${title} — Smart Warehouse` : 'Smart Warehouse — ' + t('landing.tagline')
+    document.title = title ? `${title} — LOGISPARK` : 'LOGISPARK — ' + t('landing.tagline')
   }, [title, t, locale])
 
   let page: ReactNode

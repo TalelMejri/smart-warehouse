@@ -333,7 +333,7 @@ export default {
   },
   notFound: { title: "Cette page n'existe pas.", text: 'Utilisez la navigation ou revenez à la vue industrielle.' },
   auth: {
-    title: 'Connexion', subtitle: 'Smart Warehouse — Derbigum Africa', email: 'E-mail professionnel', password: 'Mot de passe', signIn: 'Se connecter', signingIn: 'Connexion…',
+    title: 'Connexion', subtitle: 'Traçabilité des stocks pour Derbigum Africa', email: 'E-mail professionnel', password: 'Mot de passe', signIn: 'Se connecter', signingIn: 'Connexion…',
     signOut: 'Se déconnecter', changePassword: 'Changer le mot de passe', currentPassword: 'Mot de passe actuel', newPassword: 'Nouveau mot de passe', confirmPassword: 'Confirmer le nouveau mot de passe',
     passwordChanged: 'Mot de passe modifié.',
     setupTitle: 'Première configuration', setupText: "Aucun compte n'existe encore. Créez le compte superviseur : il gère les employés et leurs rôles.",
@@ -397,12 +397,12 @@ export default {
   },
   theme: { label: 'Thème', system: 'Système', light: 'Clair', dark: 'Sombre', switchTo: 'passer en {mode}' },
   pwa: {
-    title: 'Installer Smart Warehouse', text: 'Ouvrez-la depuis l’écran d’accueil comme une application, en plein écran, même avec un réseau faible.', install: 'Installer l’application', later: 'Plus tard',
+    title: 'Installer LOGISPARK', text: 'Ouvrez-la depuis l’écran d’accueil comme une application, en plein écran, même avec un réseau faible.', install: 'Installer l’application', later: 'Plus tard',
     iosTitle: 'Installer sur iPhone / iPad', ios1: 'Dans Safari, touchez le bouton Partager (carré avec une flèche).', ios2: 'Choisissez « Sur l’écran d’accueil ».', ios3: 'Touchez « Ajouter ». L’icône apparaît sur votre écran d’accueil.',
     updateReady: 'Une nouvelle version de l’application est disponible.', reload: 'Mettre à jour',
   },
   help: {
-    title: 'Aide et guide utilisateur', subtitle: 'Comment faire votre travail dans Smart Warehouse — guide pour : {role}.', ask: 'Demander à l’assistant', show: 'Afficher :', myRole: 'Mon rôle', allRoles: 'Tous les rôles',
+    title: 'Aide et guide utilisateur', subtitle: 'Comment faire votre travail dans LOGISPARK — guide pour : {role}.', ask: 'Demander à l’assistant', show: 'Afficher :', myRole: 'Mon rôle', allRoles: 'Tous les rôles',
     open: 'Ouvrir', forRoles: 'Pour', contents: 'Sommaire', glossary: 'Glossaire', faq: 'Questions fréquentes',
   },
   assistant: {

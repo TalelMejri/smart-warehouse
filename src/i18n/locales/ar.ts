@@ -333,7 +333,7 @@ export default {
   },
   notFound: { title: 'هذه الصفحة غير موجودة.', text: 'استخدم القائمة أو عد إلى النظرة العامة.' },
   auth: {
-    title: 'تسجيل الدخول', subtitle: 'Smart Warehouse — Derbigum Africa', email: 'البريد المهني', password: 'كلمة المرور', signIn: 'دخول', signingIn: 'جارٍ الدخول…',
+    title: 'تسجيل الدخول', subtitle: 'تتبّع المخزون لشركة Derbigum Africa', email: 'البريد المهني', password: 'كلمة المرور', signIn: 'دخول', signingIn: 'جارٍ الدخول…',
     signOut: 'تسجيل الخروج', changePassword: 'تغيير كلمة المرور', currentPassword: 'كلمة المرور الحالية', newPassword: 'كلمة المرور الجديدة', confirmPassword: 'تأكيد كلمة المرور الجديدة',
     passwordChanged: 'تم تغيير كلمة المرور.',
     setupTitle: 'الإعداد الأول', setupText: 'لا يوجد أي حساب بعد. أنشئ حساب المشرف: يدير الموظفين وأدوارهم.',
@@ -397,12 +397,12 @@ export default {
   },
   theme: { label: 'المظهر', system: 'النظام', light: 'فاتح', dark: 'داكن', switchTo: 'التبديل إلى {mode}' },
   pwa: {
-    title: 'ثبّت Smart Warehouse', text: 'افتحه من الشاشة الرئيسية كتطبيق، بملء الشاشة، حتى مع شبكة ضعيفة.', install: 'تثبيت التطبيق', later: 'لاحقاً',
+    title: 'ثبّت LOGISPARK', text: 'افتحه من الشاشة الرئيسية كتطبيق، بملء الشاشة، حتى مع شبكة ضعيفة.', install: 'تثبيت التطبيق', later: 'لاحقاً',
     iosTitle: 'التثبيت على iPhone / iPad', ios1: 'في Safari، اضغط زر المشاركة (مربع بسهم).', ios2: 'اختر «إضافة إلى الشاشة الرئيسية».', ios3: 'اضغط «إضافة». تظهر أيقونة التطبيق على شاشتك الرئيسية.',
     updateReady: 'تتوفر نسخة جديدة من التطبيق.', reload: 'تحديث',
   },
   help: {
-    title: 'المساعدة ودليل الاستخدام', subtitle: 'كيف تنجز عملك في Smart Warehouse — دليل لـ: {role}.', ask: 'اسأل المساعد', show: 'عرض:', myRole: 'دوري', allRoles: 'كل الأدوار',
+    title: 'المساعدة ودليل الاستخدام', subtitle: 'كيف تنجز عملك في LOGISPARK — دليل لـ: {role}.', ask: 'اسأل المساعد', show: 'عرض:', myRole: 'دوري', allRoles: 'كل الأدوار',
     open: 'فتح', forRoles: 'لـ', contents: 'المحتويات', glossary: 'المصطلحات', faq: 'أسئلة شائعة',
   },
   assistant: {

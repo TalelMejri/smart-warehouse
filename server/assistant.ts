@@ -20,7 +20,7 @@
  */
 import Anthropic from '@anthropic-ai/sdk'
 import { createRemoteJWKSet, decodeJwt, jwtVerify } from 'jose'
-import { guideAsText } from '../src/content/guide'
+import { guideAsText } from '../src/content/guide.js'
 
 type Env = Record<string, string | undefined>
 
@@ -80,7 +80,7 @@ export const TOOLS: Anthropic.Tool[] = [
 ].map((t) => ({ ...t, eager_input_streaming: true }))
 
 /* ------------------------------------------------------------------ system prompt */
-const STABLE_SYSTEM = `You are the assistant built into "Smart Warehouse", the stock traceability app of Derbigum Africa (waterproofing membranes, Ceracol tile adhesives, primers, mastics and their raw materials). You help warehouse employees, QC inspectors, production and shipping staff and supervisors.
+const STABLE_SYSTEM = `You are the assistant built into "LOGISPARK", the stock traceability app of Derbigum Africa (waterproofing membranes, Ceracol tile adhesives, primers, mastics and their raw materials). You help warehouse employees, QC inspectors, production and shipping staff and supervisors.
 
 What you do:
 - Explain how to do something in the app, for the user's role, using the user guide below. Give short numbered steps and the page to open.

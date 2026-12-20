@@ -68,7 +68,7 @@ export const INTRO_PHOTOS: { id: string; src: string; tag: Text; line: Text }[] 
 ]
 
 export const INTRO_UI: Record<string, Text> = {
-  boot: { en: 'Opening Smart Warehouse', fr: 'Ouverture de Smart Warehouse', ar: 'فتح Smart Warehouse' },
+  boot: { en: 'Opening LOGISPARK', fr: 'Ouverture de LOGISPARK', ar: 'فتح LOGISPARK' },
   bootSub: { en: 'From paper-based operations to intelligent traceability', fr: "Des opérations papier à la traçabilité intelligente", ar: 'من العمليات الورقية إلى التتبّع الذكي' },
   photosTitle: { en: 'Step 1 · What we saw on site', fr: "Étape 1 · Ce que nous avons vu sur site", ar: 'الخطوة 1 · ما رأيناه في الموقع' },
   erpTitle: { en: 'Step 2 · What the ERP knows', fr: "Étape 2 · Ce que l'ERP connaît", ar: 'الخطوة 2 · ما يعرفه نظام ERP' },
@@ -91,7 +91,7 @@ export const INTRO_UI: Record<string, Text> = {
     fr: "L'ERP dit quelle zone. Il ne dit pas quel lot est sur quelle étagère, maintenant.",
     ar: 'النظام يحدد المنطقة. لكنه لا يحدد أي دفعة على أي رف الآن.',
   },
-  launchTitle: { en: 'Step 3 · The Smart Warehouse layer', fr: 'Étape 3 · La couche Smart Warehouse', ar: 'الخطوة 3 · طبقة Smart Warehouse' },
+  launchTitle: { en: 'Step 3 · The LOGISPARK layer', fr: 'Étape 3 · La couche LOGISPARK', ar: 'الخطوة 3 · طبقة LOGISPARK' },
   launchSub: { en: 'QR lots · live locations · QC gate · FIFO · audit trail', fr: 'Lots QR · emplacements en direct · verrou CQ · FIFO · audit', ar: 'دفعات QR · مواقع مباشرة · بوابة جودة · FIFO · تدقيق' },
   launching: { en: 'Loading…', fr: 'Chargement…', ar: 'جارٍ التحميل…' },
   skip: { en: 'Skip', fr: 'Passer', ar: 'تخطي' },

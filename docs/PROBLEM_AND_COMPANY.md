@@ -1,6 +1,6 @@
 # Industrial Context — Company and Problem
 
-Industrial technical challenge · Smart Warehouse
+Industrial technical challenge · LOGISPARK
 
 > Source: our industrial visit (photos and notes). Everything below is an **observation or reported issue**, not a measured statistic. Items marked *(to confirm)* were not verified on site.
 
@@ -43,7 +43,7 @@ Industrial technical challenge · Smart Warehouse
 | PBREJET | Rejet PB | REJET |
 | PBRETOUR | Retour PB | RETOUR |
 
-**Key insight:** the ERP knows *zones* (15 locations), not *shelf positions* or *physical lots*. Nothing in the ERP tells an operator **where on the floor** a given lot sits. Smart Warehouse maps these locations to its digital warehouse zones (receiving, inspection, QC, raw materials, finished goods, rejects, returns).
+**Key insight:** the ERP knows *zones* (15 locations), not *shelf positions* or *physical lots*. Nothing in the ERP tells an operator **where on the floor** a given lot sits. LOGISPARK maps these locations to its digital warehouse zones (receiving, inspection, QC, raw materials, finished goods, rejects, returns).
 
 ---
 
